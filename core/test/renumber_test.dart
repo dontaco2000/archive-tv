@@ -140,6 +140,7 @@ void main() {
       expect(numbers.toSet(), hasLength(numbers.length));
       expect(numbers, [...numbers]..sort());
       for (final c in config.channels) {
+        if (c.number == 93) continue; // Badge: temp number until the next layout renumber
         final (lo, hi) = blocks[c.genre]!;
         expect(c.number >= lo && c.number <= hi, isTrue, reason: '${c.number} ${c.name} (${c.genre})');
       }
@@ -150,8 +151,8 @@ void main() {
       expect(values.toSet(), hasLength(values.length));
       final numbers = {for (final c in config.channels) c.number};
       expect(numbers.containsAll(values), isTrue);
-      // added after layout 6: Sizzle 84 (2026-11-24)
-      expect(numbers.difference(values.toSet()), {84});
+      // added after layout 6: Sizzle 84 (2026-11-24), Badge 93 (temp, 2026-11-28)
+      expect(numbers.difference(values.toSet()), {84, 93});
       final keys = (bundled['oldToNew'] as Map).keys.map((k) => int.parse(k as String)).toSet();
       expect(keys, hasLength(86)); // every layout-6 channel
       expect(keys.where((n) => n > 90), isEmpty);

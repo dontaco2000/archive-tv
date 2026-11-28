@@ -23703,6 +23703,341 @@
           "tag": "era_2026"
         }
       ]
+    },
+    {
+      "number": 93,
+      "name": "Badge",
+      "logo": "Logos/4x3/badge.png",
+      "genre": "Drama & Classic TV",
+      "sources": [
+        {
+          "query": "(title:(dragnet) AND collection:(classic_tv OR classic_tv_1950s OR classic_tv_1960s OR television OR television_inbox OR opensource_movies OR TheVideoCellarCollection OR vhstvshows)) AND -subject:(xxx OR nsfw OR erotica OR erotic OR fetish OR sexploitation OR porn OR pornography OR softcore OR hentai OR ecchi OR nudity OR naturism) AND -title:(nsfw OR xxx OR porn OR hentai OR erotic OR nude OR naked OR topless OR sexy OR nudist OR naturisme OR tabou OR taboo OR \"real sex\" OR stripper) AND -language:(spa OR por OR pol OR fre OR ger OR ita OR rus OR chi OR hin OR kor OR tur OR ara OR dut OR jpn) AND -title:(latino OR dublado OR legendado OR castellano OR \"pt-br\" OR hindi OR german OR deutsch OR italiano OR español OR espanol OR \"lektor pl\" OR Коломбо) AND -collection:(tvnews OR movie_trailers OR mirrortube OR fringe OR deemphasize OR podcasts OR gamevideos OR bliptv OR funnyordie OR game_replays OR us_congress) AND -identifier:(youtube-* OR yt_* OR twitter-* OR g4tv.com-* OR CLE-* OR NJY-* OR VHS-0* OR mubd1234ama-*) AND -title:(trailer OR promo OR promos OR teaser OR commercial OR commercials OR credits OR intro OR opening OR bumper OR parody OR spoof OR \"vhs tape\" OR \"vhs fb\" OR \"random tv\" OR \"taped over\" OR review OR reaction OR \"every movie ever\" OR longplay OR mashup) AND -title:(colorized OR colourized OR \"in color\" OR \"in colour\" OR remastered OR reunion OR 197? OR 198? OR 199? OR 20??) AND -title:(\"highway dragnet\" OR \"dragnet girl\" OR nation OR \"sy oliver\" OR \"new dragnet\" OR 5g OR cyber OR maniac OR \"music video\" OR \"city of crime\" OR 1967 OR 1968 OR 1969 OR 1970 OR \"dragnet 67\")",
+          "ignoreYear": true,
+          "maxEntries": 36,
+          "maxEntriesPerItem": 3
+        },
+        {
+          "query": "((title:(\"perry mason disk\" OR \"perry mason disks\") OR identifier:perry-mason-ancrom-fesfel-1998-vhs)) AND -subject:(xxx OR nsfw OR erotica OR erotic OR fetish OR sexploitation OR porn OR pornography OR softcore OR hentai OR ecchi OR nudity OR naturism) AND -title:(nsfw OR xxx OR porn OR hentai OR erotic OR nude OR naked OR topless OR sexy OR nudist OR naturisme OR tabou OR taboo OR \"real sex\" OR stripper) AND -language:(spa OR por OR pol OR fre OR ger OR ita OR rus OR chi OR hin OR kor OR tur OR ara OR dut OR jpn) AND -title:(latino OR dublado OR legendado OR castellano OR \"pt-br\" OR hindi OR german OR deutsch OR italiano OR español OR espanol OR \"lektor pl\" OR Коломбо) AND -collection:(tvnews OR movie_trailers OR mirrortube OR fringe OR deemphasize OR podcasts OR gamevideos OR bliptv OR funnyordie OR game_replays OR us_congress) AND -identifier:(youtube-* OR yt_* OR twitter-* OR g4tv.com-* OR CLE-* OR NJY-* OR VHS-0* OR mubd1234ama-*) AND -title:(trailer OR promo OR promos OR teaser OR commercial OR commercials OR credits OR intro OR opening OR bumper OR parody OR spoof OR \"vhs tape\" OR \"vhs fb\" OR \"random tv\" OR \"taped over\" OR review OR reaction OR \"every movie ever\" OR longplay OR mashup) AND -title:(colorized OR colourized OR \"in color\" OR \"in colour\" OR remastered OR reunion OR 197? OR 198? OR 199? OR 20??)",
+          "ignoreYear": true,
+          "maxEntries": 12,
+          "maxEntriesPerItem": 1
+        },
+        {
+          "query": "(title:(\"highway patrol\") AND collection:(classic_tv OR classic_tv_1950s OR classic_tv_1960s OR television OR television_inbox OR opensource_movies OR TheVideoCellarCollection OR vhstvshows)) AND -subject:(xxx OR nsfw OR erotica OR erotic OR fetish OR sexploitation OR porn OR pornography OR softcore OR hentai OR ecchi OR nudity OR naturism) AND -title:(nsfw OR xxx OR porn OR hentai OR erotic OR nude OR naked OR topless OR sexy OR nudist OR naturisme OR tabou OR taboo OR \"real sex\" OR stripper) AND -language:(spa OR por OR pol OR fre OR ger OR ita OR rus OR chi OR hin OR kor OR tur OR ara OR dut OR jpn) AND -title:(latino OR dublado OR legendado OR castellano OR \"pt-br\" OR hindi OR german OR deutsch OR italiano OR español OR espanol OR \"lektor pl\" OR Коломбо) AND -collection:(tvnews OR movie_trailers OR mirrortube OR fringe OR deemphasize OR podcasts OR gamevideos OR bliptv OR funnyordie OR game_replays OR us_congress) AND -identifier:(youtube-* OR yt_* OR twitter-* OR g4tv.com-* OR CLE-* OR NJY-* OR VHS-0* OR mubd1234ama-*) AND -title:(trailer OR promo OR promos OR teaser OR commercial OR commercials OR credits OR intro OR opening OR bumper OR parody OR spoof OR \"vhs tape\" OR \"vhs fb\" OR \"random tv\" OR \"taped over\" OR review OR reaction OR \"every movie ever\" OR longplay OR mashup) AND -title:(colorized OR colourized OR \"in color\" OR \"in colour\" OR remastered OR reunion OR 197? OR 198? OR 199? OR 20??) AND -title:(real OR stories OR state OR ohio OR junior OR temptation OR \"behind the badge\" OR germany OR sacramento OR routine OR \"ca highway\" OR undercover OR \"emergency call\" OR woody)",
+          "ignoreYear": true,
+          "maxEntries": 30,
+          "maxEntriesPerItem": 8
+        },
+        {
+          "query": "(title:(\"racket squad\") AND collection:(classic_tv OR classic_tv_1950s OR classic_tv_1960s OR television OR television_inbox OR opensource_movies OR TheVideoCellarCollection OR vhstvshows)) AND -subject:(xxx OR nsfw OR erotica OR erotic OR fetish OR sexploitation OR porn OR pornography OR softcore OR hentai OR ecchi OR nudity OR naturism) AND -title:(nsfw OR xxx OR porn OR hentai OR erotic OR nude OR naked OR topless OR sexy OR nudist OR naturisme OR tabou OR taboo OR \"real sex\" OR stripper) AND -language:(spa OR por OR pol OR fre OR ger OR ita OR rus OR chi OR hin OR kor OR tur OR ara OR dut OR jpn) AND -title:(latino OR dublado OR legendado OR castellano OR \"pt-br\" OR hindi OR german OR deutsch OR italiano OR español OR espanol OR \"lektor pl\" OR Коломбо) AND -collection:(tvnews OR movie_trailers OR mirrortube OR fringe OR deemphasize OR podcasts OR gamevideos OR bliptv OR funnyordie OR game_replays OR us_congress) AND -identifier:(youtube-* OR yt_* OR twitter-* OR g4tv.com-* OR CLE-* OR NJY-* OR VHS-0* OR mubd1234ama-*) AND -title:(trailer OR promo OR promos OR teaser OR commercial OR commercials OR credits OR intro OR opening OR bumper OR parody OR spoof OR \"vhs tape\" OR \"vhs fb\" OR \"random tv\" OR \"taped over\" OR review OR reaction OR \"every movie ever\" OR longplay OR mashup) AND -title:(colorized OR colourized OR \"in color\" OR \"in colour\" OR remastered OR reunion OR 197? OR 198? OR 199? OR 20??)",
+          "ignoreYear": true,
+          "maxEntries": 16,
+          "maxEntriesPerItem": 2
+        },
+        {
+          "query": "(title:(\"boston blackie\") AND collection:(classic_tv OR classic_tv_1950s OR classic_tv_1960s OR television OR television_inbox OR opensource_movies OR TheVideoCellarCollection OR vhstvshows)) AND -subject:(xxx OR nsfw OR erotica OR erotic OR fetish OR sexploitation OR porn OR pornography OR softcore OR hentai OR ecchi OR nudity OR naturism) AND -title:(nsfw OR xxx OR porn OR hentai OR erotic OR nude OR naked OR topless OR sexy OR nudist OR naturisme OR tabou OR taboo OR \"real sex\" OR stripper) AND -language:(spa OR por OR pol OR fre OR ger OR ita OR rus OR chi OR hin OR kor OR tur OR ara OR dut OR jpn) AND -title:(latino OR dublado OR legendado OR castellano OR \"pt-br\" OR hindi OR german OR deutsch OR italiano OR español OR espanol OR \"lektor pl\" OR Коломбо) AND -collection:(tvnews OR movie_trailers OR mirrortube OR fringe OR deemphasize OR podcasts OR gamevideos OR bliptv OR funnyordie OR game_replays OR us_congress) AND -identifier:(youtube-* OR yt_* OR twitter-* OR g4tv.com-* OR CLE-* OR NJY-* OR VHS-0* OR mubd1234ama-*) AND -title:(trailer OR promo OR promos OR teaser OR commercial OR commercials OR credits OR intro OR opening OR bumper OR parody OR spoof OR \"vhs tape\" OR \"vhs fb\" OR \"random tv\" OR \"taped over\" OR review OR reaction OR \"every movie ever\" OR longplay OR mashup) AND -title:(colorized OR colourized OR \"in color\" OR \"in colour\" OR remastered OR reunion OR 197? OR 198? OR 199? OR 20??) AND -collection:(feature_films OR Film_Noir) AND -title:(\"close call\")",
+          "ignoreYear": true,
+          "maxEntries": 14,
+          "maxEntriesPerItem": 2
+        },
+        {
+          "query": "(title:(\"man with a camera\") AND collection:(classic_tv OR classic_tv_1950s OR classic_tv_1960s OR television OR television_inbox OR opensource_movies OR TheVideoCellarCollection OR vhstvshows)) AND -subject:(xxx OR nsfw OR erotica OR erotic OR fetish OR sexploitation OR porn OR pornography OR softcore OR hentai OR ecchi OR nudity OR naturism) AND -title:(nsfw OR xxx OR porn OR hentai OR erotic OR nude OR naked OR topless OR sexy OR nudist OR naturisme OR tabou OR taboo OR \"real sex\" OR stripper) AND -language:(spa OR por OR pol OR fre OR ger OR ita OR rus OR chi OR hin OR kor OR tur OR ara OR dut OR jpn) AND -title:(latino OR dublado OR legendado OR castellano OR \"pt-br\" OR hindi OR german OR deutsch OR italiano OR español OR espanol OR \"lektor pl\" OR Коломбо) AND -collection:(tvnews OR movie_trailers OR mirrortube OR fringe OR deemphasize OR podcasts OR gamevideos OR bliptv OR funnyordie OR game_replays OR us_congress) AND -identifier:(youtube-* OR yt_* OR twitter-* OR g4tv.com-* OR CLE-* OR NJY-* OR VHS-0* OR mubd1234ama-*) AND -title:(trailer OR promo OR promos OR teaser OR commercial OR commercials OR credits OR intro OR opening OR bumper OR parody OR spoof OR \"vhs tape\" OR \"vhs fb\" OR \"random tv\" OR \"taped over\" OR review OR reaction OR \"every movie ever\" OR longplay OR mashup) AND -title:(colorized OR colourized OR \"in color\" OR \"in colour\" OR remastered OR reunion OR 197? OR 198? OR 199? OR 20??)",
+          "ignoreYear": true,
+          "maxEntries": 14,
+          "maxEntriesPerItem": 3
+        },
+        {
+          "query": "(title:(\"martin kane\") AND collection:(classic_tv OR classic_tv_1950s OR classic_tv_1960s OR television OR television_inbox OR opensource_movies OR TheVideoCellarCollection OR vhstvshows)) AND -subject:(xxx OR nsfw OR erotica OR erotic OR fetish OR sexploitation OR porn OR pornography OR softcore OR hentai OR ecchi OR nudity OR naturism) AND -title:(nsfw OR xxx OR porn OR hentai OR erotic OR nude OR naked OR topless OR sexy OR nudist OR naturisme OR tabou OR taboo OR \"real sex\" OR stripper) AND -language:(spa OR por OR pol OR fre OR ger OR ita OR rus OR chi OR hin OR kor OR tur OR ara OR dut OR jpn) AND -title:(latino OR dublado OR legendado OR castellano OR \"pt-br\" OR hindi OR german OR deutsch OR italiano OR español OR espanol OR \"lektor pl\" OR Коломбо) AND -collection:(tvnews OR movie_trailers OR mirrortube OR fringe OR deemphasize OR podcasts OR gamevideos OR bliptv OR funnyordie OR game_replays OR us_congress) AND -identifier:(youtube-* OR yt_* OR twitter-* OR g4tv.com-* OR CLE-* OR NJY-* OR VHS-0* OR mubd1234ama-*) AND -title:(trailer OR promo OR promos OR teaser OR commercial OR commercials OR credits OR intro OR opening OR bumper OR parody OR spoof OR \"vhs tape\" OR \"vhs fb\" OR \"random tv\" OR \"taped over\" OR review OR reaction OR \"every movie ever\" OR longplay OR mashup) AND -title:(colorized OR colourized OR \"in color\" OR \"in colour\" OR remastered OR reunion OR 197? OR 198? OR 199? OR 20??)",
+          "ignoreYear": true,
+          "maxEntries": 10,
+          "maxEntriesPerItem": 2
+        },
+        {
+          "query": "(title:(\"richard diamond\") AND collection:(classic_tv OR classic_tv_1950s OR classic_tv_1960s OR television OR television_inbox OR opensource_movies OR TheVideoCellarCollection OR vhstvshows)) AND -subject:(xxx OR nsfw OR erotica OR erotic OR fetish OR sexploitation OR porn OR pornography OR softcore OR hentai OR ecchi OR nudity OR naturism) AND -title:(nsfw OR xxx OR porn OR hentai OR erotic OR nude OR naked OR topless OR sexy OR nudist OR naturisme OR tabou OR taboo OR \"real sex\" OR stripper) AND -language:(spa OR por OR pol OR fre OR ger OR ita OR rus OR chi OR hin OR kor OR tur OR ara OR dut OR jpn) AND -title:(latino OR dublado OR legendado OR castellano OR \"pt-br\" OR hindi OR german OR deutsch OR italiano OR español OR espanol OR \"lektor pl\" OR Коломбо) AND -collection:(tvnews OR movie_trailers OR mirrortube OR fringe OR deemphasize OR podcasts OR gamevideos OR bliptv OR funnyordie OR game_replays OR us_congress) AND -identifier:(youtube-* OR yt_* OR twitter-* OR g4tv.com-* OR CLE-* OR NJY-* OR VHS-0* OR mubd1234ama-*) AND -title:(trailer OR promo OR promos OR teaser OR commercial OR commercials OR credits OR intro OR opening OR bumper OR parody OR spoof OR \"vhs tape\" OR \"vhs fb\" OR \"random tv\" OR \"taped over\" OR review OR reaction OR \"every movie ever\" OR longplay OR mashup) AND -title:(colorized OR colourized OR \"in color\" OR \"in colour\" OR remastered OR reunion OR 197? OR 198? OR 199? OR 20??) AND -title:(retrovision)",
+          "ignoreYear": true,
+          "maxEntries": 16,
+          "maxEntriesPerItem": 5
+        },
+        {
+          "query": "(title:(\"peter gunn\") AND collection:(classic_tv OR classic_tv_1950s OR classic_tv_1960s OR television OR television_inbox OR opensource_movies OR TheVideoCellarCollection OR vhstvshows)) AND -subject:(xxx OR nsfw OR erotica OR erotic OR fetish OR sexploitation OR porn OR pornography OR softcore OR hentai OR ecchi OR nudity OR naturism) AND -title:(nsfw OR xxx OR porn OR hentai OR erotic OR nude OR naked OR topless OR sexy OR nudist OR naturisme OR tabou OR taboo OR \"real sex\" OR stripper) AND -language:(spa OR por OR pol OR fre OR ger OR ita OR rus OR chi OR hin OR kor OR tur OR ara OR dut OR jpn) AND -title:(latino OR dublado OR legendado OR castellano OR \"pt-br\" OR hindi OR german OR deutsch OR italiano OR español OR espanol OR \"lektor pl\" OR Коломбо) AND -collection:(tvnews OR movie_trailers OR mirrortube OR fringe OR deemphasize OR podcasts OR gamevideos OR bliptv OR funnyordie OR game_replays OR us_congress) AND -identifier:(youtube-* OR yt_* OR twitter-* OR g4tv.com-* OR CLE-* OR NJY-* OR VHS-0* OR mubd1234ama-*) AND -title:(trailer OR promo OR promos OR teaser OR commercial OR commercials OR credits OR intro OR opening OR bumper OR parody OR spoof OR \"vhs tape\" OR \"vhs fb\" OR \"random tv\" OR \"taped over\" OR review OR reaction OR \"every movie ever\" OR longplay OR mashup) AND -title:(colorized OR colourized OR \"in color\" OR \"in colour\" OR remastered OR reunion OR 197? OR 198? OR 199? OR 20??) AND -title:(theme OR \"art of noise\" OR remo OR \"old time tv\" OR chubak OR burr OR beat OR 1989)",
+          "ignoreYear": true,
+          "maxEntries": 14,
+          "maxEntriesPerItem": 6
+        },
+        {
+          "identifiers": [
+            "naked-city-s-01-e-01-meridian",
+            "EMoeMeKaHiamoe"
+          ],
+          "maxEntriesPerItem": 18,
+          "ignoreYear": true,
+          "maxEntries": 20
+        },
+        {
+          "query": "(title:(\"m squad\") AND collection:(classic_tv OR classic_tv_1950s OR classic_tv_1960s OR television OR television_inbox OR opensource_movies OR TheVideoCellarCollection OR vhstvshows)) AND -subject:(xxx OR nsfw OR erotica OR erotic OR fetish OR sexploitation OR porn OR pornography OR softcore OR hentai OR ecchi OR nudity OR naturism) AND -title:(nsfw OR xxx OR porn OR hentai OR erotic OR nude OR naked OR topless OR sexy OR nudist OR naturisme OR tabou OR taboo OR \"real sex\" OR stripper) AND -language:(spa OR por OR pol OR fre OR ger OR ita OR rus OR chi OR hin OR kor OR tur OR ara OR dut OR jpn) AND -title:(latino OR dublado OR legendado OR castellano OR \"pt-br\" OR hindi OR german OR deutsch OR italiano OR español OR espanol OR \"lektor pl\" OR Коломбо) AND -collection:(tvnews OR movie_trailers OR mirrortube OR fringe OR deemphasize OR podcasts OR gamevideos OR bliptv OR funnyordie OR game_replays OR us_congress) AND -identifier:(youtube-* OR yt_* OR twitter-* OR g4tv.com-* OR CLE-* OR NJY-* OR VHS-0* OR mubd1234ama-*) AND -title:(trailer OR promo OR promos OR teaser OR commercial OR commercials OR credits OR intro OR opening OR bumper OR parody OR spoof OR \"vhs tape\" OR \"vhs fb\" OR \"random tv\" OR \"taped over\" OR review OR reaction OR \"every movie ever\" OR longplay OR mashup) AND -title:(colorized OR colourized OR \"in color\" OR \"in colour\" OR remastered OR reunion OR 197? OR 198? OR 199? OR 20??) AND -title:(theme OR \"harry james\")",
+          "ignoreYear": true,
+          "maxEntries": 6,
+          "maxEntriesPerItem": 3
+        },
+        {
+          "query": "(title:(\"sea hunt\") AND collection:(classic_tv OR classic_tv_1950s OR classic_tv_1960s OR television OR television_inbox OR opensource_movies OR TheVideoCellarCollection OR vhstvshows)) AND -subject:(xxx OR nsfw OR erotica OR erotic OR fetish OR sexploitation OR porn OR pornography OR softcore OR hentai OR ecchi OR nudity OR naturism) AND -title:(nsfw OR xxx OR porn OR hentai OR erotic OR nude OR naked OR topless OR sexy OR nudist OR naturisme OR tabou OR taboo OR \"real sex\" OR stripper) AND -language:(spa OR por OR pol OR fre OR ger OR ita OR rus OR chi OR hin OR kor OR tur OR ara OR dut OR jpn) AND -title:(latino OR dublado OR legendado OR castellano OR \"pt-br\" OR hindi OR german OR deutsch OR italiano OR español OR espanol OR \"lektor pl\" OR Коломбо) AND -collection:(tvnews OR movie_trailers OR mirrortube OR fringe OR deemphasize OR podcasts OR gamevideos OR bliptv OR funnyordie OR game_replays OR us_congress) AND -identifier:(youtube-* OR yt_* OR twitter-* OR g4tv.com-* OR CLE-* OR NJY-* OR VHS-0* OR mubd1234ama-*) AND -title:(trailer OR promo OR promos OR teaser OR commercial OR commercials OR credits OR intro OR opening OR bumper OR parody OR spoof OR \"vhs tape\" OR \"vhs fb\" OR \"random tv\" OR \"taped over\" OR review OR reaction OR \"every movie ever\" OR longplay OR mashup) AND -title:(colorized OR colourized OR \"in color\" OR \"in colour\" OR remastered OR reunion OR 197? OR 198? OR 199? OR 20??) AND -title:(cayman OR boathouse OR zelda OR \"back yard\" OR climate)",
+          "ignoreYear": true,
+          "maxEntries": 18,
+          "maxEntriesPerItem": 5
+        },
+        {
+          "query": "(title:(\"sherlock holmes\") AND collection:(classic_tv OR classic_tv_1950s OR television_inbox) AND (title:(1954 OR \"case of\") OR identifier:SherlockHolmes1954)) AND -subject:(xxx OR nsfw OR erotica OR erotic OR fetish OR sexploitation OR porn OR pornography OR softcore OR hentai OR ecchi OR nudity OR naturism) AND -title:(nsfw OR xxx OR porn OR hentai OR erotic OR nude OR naked OR topless OR sexy OR nudist OR naturisme OR tabou OR taboo OR \"real sex\" OR stripper) AND -language:(spa OR por OR pol OR fre OR ger OR ita OR rus OR chi OR hin OR kor OR tur OR ara OR dut OR jpn) AND -title:(latino OR dublado OR legendado OR castellano OR \"pt-br\" OR hindi OR german OR deutsch OR italiano OR español OR espanol OR \"lektor pl\" OR Коломбо) AND -collection:(tvnews OR movie_trailers OR mirrortube OR fringe OR deemphasize OR podcasts OR gamevideos OR bliptv OR funnyordie OR game_replays OR us_congress) AND -identifier:(youtube-* OR yt_* OR twitter-* OR g4tv.com-* OR CLE-* OR NJY-* OR VHS-0* OR mubd1234ama-*) AND -title:(trailer OR promo OR promos OR teaser OR commercial OR commercials OR credits OR intro OR opening OR bumper OR parody OR spoof OR \"vhs tape\" OR \"vhs fb\" OR \"random tv\" OR \"taped over\" OR review OR reaction OR \"every movie ever\" OR longplay OR mashup) AND -title:(colorized OR colourized OR \"in color\" OR \"in colour\" OR remastered OR reunion OR 197? OR 198? OR 199? OR 20??) AND -title:(granada OR brett OR \"secret weapon\" OR \"woman in green\" OR triumph)",
+          "ignoreYear": true,
+          "maxEntries": 12,
+          "maxEntriesPerItem": 4
+        },
+        {
+          "query": "(title:(\"mr. and mrs. north\" OR \"public defender\" OR decoy OR \"federal men\" OR \"treasury men\") AND collection:(classic_tv OR classic_tv_1950s OR classic_tv_1960s OR television OR television_inbox OR opensource_movies OR TheVideoCellarCollection OR vhstvshows)) AND -subject:(xxx OR nsfw OR erotica OR erotic OR fetish OR sexploitation OR porn OR pornography OR softcore OR hentai OR ecchi OR nudity OR naturism) AND -title:(nsfw OR xxx OR porn OR hentai OR erotic OR nude OR naked OR topless OR sexy OR nudist OR naturisme OR tabou OR taboo OR \"real sex\" OR stripper) AND -language:(spa OR por OR pol OR fre OR ger OR ita OR rus OR chi OR hin OR kor OR tur OR ara OR dut OR jpn) AND -title:(latino OR dublado OR legendado OR castellano OR \"pt-br\" OR hindi OR german OR deutsch OR italiano OR español OR espanol OR \"lektor pl\" OR Коломбо) AND -collection:(tvnews OR movie_trailers OR mirrortube OR fringe OR deemphasize OR podcasts OR gamevideos OR bliptv OR funnyordie OR game_replays OR us_congress) AND -identifier:(youtube-* OR yt_* OR twitter-* OR g4tv.com-* OR CLE-* OR NJY-* OR VHS-0* OR mubd1234ama-*) AND -title:(trailer OR promo OR promos OR teaser OR commercial OR commercials OR credits OR intro OR opening OR bumper OR parody OR spoof OR \"vhs tape\" OR \"vhs fb\" OR \"random tv\" OR \"taped over\" OR review OR reaction OR \"every movie ever\" OR longplay OR mashup) AND -title:(colorized OR colourized OR \"in color\" OR \"in colour\" OR remastered OR reunion OR 197? OR 198? OR 199? OR 20??) AND -title:(\"invisible man\" OR \"duck decoy\" OR fishing OR hunting OR carving)",
+          "ignoreYear": true,
+          "maxEntries": 20,
+          "maxEntriesPerItem": 2
+        },
+        {
+          "query": "(title:(\"front page detective\" OR \"dangerous assignment\" OR \"michael shayne\" OR \"ellery queen\" OR \"rocky king\" OR \"johnny midnight\" OR \"philip marlowe\" OR \"mr. lucky\" OR \"johnny staccato\" OR \"lawless years\" OR \"i led three lives\" OR \"state trooper\" OR \"the man behind the badge\") AND collection:(classic_tv OR classic_tv_1950s OR classic_tv_1960s OR television OR television_inbox OR opensource_movies OR TheVideoCellarCollection OR vhstvshows)) AND -subject:(xxx OR nsfw OR erotica OR erotic OR fetish OR sexploitation OR porn OR pornography OR softcore OR hentai OR ecchi OR nudity OR naturism) AND -title:(nsfw OR xxx OR porn OR hentai OR erotic OR nude OR naked OR topless OR sexy OR nudist OR naturisme OR tabou OR taboo OR \"real sex\" OR stripper) AND -language:(spa OR por OR pol OR fre OR ger OR ita OR rus OR chi OR hin OR kor OR tur OR ara OR dut OR jpn) AND -collection:(tvnews OR movie_trailers OR mirrortube OR fringe OR deemphasize OR podcasts OR gamevideos OR bliptv OR funnyordie OR game_replays OR us_congress) AND -identifier:(youtube-* OR yt_* OR twitter-* OR g4tv.com-* OR CLE-* OR NJY-* OR VHS-0* OR mubd1234ama-*) AND -title:(trailer OR promo OR promos OR teaser OR commercial OR commercials OR credits OR intro OR opening OR bumper OR parody OR spoof OR \"vhs tape\" OR \"vhs fb\" OR \"random tv\" OR \"taped over\" OR review OR reaction OR \"every movie ever\" OR longplay OR mashup) AND -title:(colorized OR colourized OR \"in color\" OR \"in colour\" OR remastered OR reunion OR 197? OR 198? OR 199? OR 20??) AND -title:(1943 OR nicholson OR \"the hermit\")",
+          "ignoreYear": true,
+          "maxEntries": 30,
+          "maxEntriesPerItem": 2
+        },
+        {
+          "query": "(identifier:(TheUntouchables-alcatrazExpress1960 OR the-untouchables-fun OR s-01-e-00_202607 OR BurkesLaw OR burkes-law-s-01 OR burkes-law-s-02-e-20 OR burkes-law-s-01_202312 OR burkes-law-1963-season-1-complete* OR burkes-law-s-02-e OR burkes-law OR 59.-who-killed-nobody-somehow-antennae OR s-1-e-4-who-killed-harris-crown OR BurkesLawAkaAmosBurkeSecretAgent OR CheckmateTheHumanTouch1961 OR Heart_Is_a_Handout--Checkmate OR checkmate.-s-01-e-22 OR Checkmate--Nice_Guys_Finish_Last OR checkmate.-s-02)) AND -subject:(xxx OR nsfw OR erotica OR erotic OR fetish OR sexploitation OR porn OR pornography OR softcore OR hentai OR ecchi OR nudity OR naturism) AND -title:(nsfw OR xxx OR porn OR hentai OR erotic OR nude OR naked OR topless OR sexy OR nudist OR naturisme OR tabou OR taboo OR \"real sex\" OR stripper) AND -language:(spa OR por OR pol OR fre OR ger OR ita OR rus OR chi OR hin OR kor OR tur OR ara OR dut OR jpn) AND -collection:(tvnews OR movie_trailers OR mirrortube OR fringe OR deemphasize OR podcasts OR gamevideos OR bliptv OR funnyordie OR game_replays OR us_congress) AND -identifier:(youtube-* OR yt_* OR twitter-* OR g4tv.com-* OR CLE-* OR NJY-* OR VHS-0* OR mubd1234ama-*) AND -title:(trailer OR promo OR promos OR teaser OR commercial OR commercials OR credits OR intro OR opening OR bumper OR parody OR spoof OR \"vhs tape\" OR \"vhs fb\" OR \"random tv\" OR \"taped over\" OR review OR reaction OR \"every movie ever\" OR longplay OR mashup) AND -title:(colorized OR colourized OR \"in color\" OR \"in colour\" OR remastered OR reunion OR 197? OR 198? OR 199? OR 20??)",
+          "ignoreYear": true,
+          "maxEntries": 24,
+          "maxEntriesPerItem": 5
+        },
+        {
+          "query": "(title:(\"have gun will travel disk\") OR identifier:e-n-ll-l-s-01.-e-30-e-ht-s) AND -subject:(xxx OR nsfw OR erotica OR erotic OR fetish OR sexploitation OR porn OR pornography OR softcore OR hentai OR ecchi OR nudity OR naturism) AND -title:(nsfw OR xxx OR porn OR hentai OR erotic OR nude OR naked OR topless OR sexy OR nudist OR naturisme OR tabou OR taboo OR \"real sex\" OR stripper) AND -language:(spa OR por OR pol OR fre OR ger OR ita OR rus OR chi OR hin OR kor OR tur OR ara OR dut OR jpn) AND -title:(latino OR dublado OR legendado OR castellano OR \"pt-br\" OR hindi OR german OR deutsch OR italiano OR español OR espanol OR \"lektor pl\" OR Коломбо) AND -collection:(tvnews OR movie_trailers OR mirrortube OR fringe OR deemphasize OR podcasts OR gamevideos OR bliptv OR funnyordie OR game_replays OR us_congress) AND -identifier:(youtube-* OR yt_* OR twitter-* OR g4tv.com-* OR CLE-* OR NJY-* OR VHS-0* OR mubd1234ama-*) AND -title:(trailer OR promo OR promos OR teaser OR commercial OR commercials OR credits OR intro OR opening OR bumper OR parody OR spoof OR \"vhs tape\" OR \"vhs fb\" OR \"random tv\" OR \"taped over\" OR review OR reaction OR \"every movie ever\" OR longplay OR mashup) AND -title:(colorized OR colourized OR \"in color\" OR \"in colour\" OR remastered OR reunion OR 197? OR 198? OR 199? OR 20??)",
+          "ignoreYear": true,
+          "maxEntries": 26,
+          "maxEntriesPerItem": 1
+        },
+        {
+          "query": "(title:(\"the rifleman\") AND collection:(classic_tv OR classic_tv_1950s OR classic_tv_1960s OR television OR television_inbox OR opensource_movies OR TheVideoCellarCollection OR vhstvshows)) AND -subject:(xxx OR nsfw OR erotica OR erotic OR fetish OR sexploitation OR porn OR pornography OR softcore OR hentai OR ecchi OR nudity OR naturism) AND -title:(nsfw OR xxx OR porn OR hentai OR erotic OR nude OR naked OR topless OR sexy OR nudist OR naturisme OR tabou OR taboo OR \"real sex\" OR stripper) AND -language:(spa OR por OR pol OR fre OR ger OR ita OR rus OR chi OR hin OR kor OR tur OR ara OR dut OR jpn) AND -title:(latino OR dublado OR legendado OR castellano OR \"pt-br\" OR hindi OR german OR deutsch OR italiano OR español OR espanol OR \"lektor pl\" OR Коломбо) AND -collection:(tvnews OR movie_trailers OR mirrortube OR fringe OR deemphasize OR podcasts OR gamevideos OR bliptv OR funnyordie OR game_replays OR us_congress) AND -identifier:(youtube-* OR yt_* OR twitter-* OR g4tv.com-* OR CLE-* OR NJY-* OR VHS-0* OR mubd1234ama-*) AND -title:(trailer OR promo OR promos OR teaser OR commercial OR commercials OR credits OR intro OR opening OR bumper OR parody OR spoof OR \"vhs tape\" OR \"vhs fb\" OR \"random tv\" OR \"taped over\" OR review OR reaction OR \"every movie ever\" OR longplay OR mashup) AND -title:(colorized OR colourized OR \"in color\" OR \"in colour\" OR remastered OR reunion OR 197? OR 198? OR 199? OR 20??) AND -title:(rise OR \"don grady\")",
+          "ignoreYear": true,
+          "maxEntries": 16,
+          "maxEntriesPerItem": 8
+        },
+        {
+          "identifiers": [
+            "nty_20251115",
+            "20240820_202408",
+            "wanted-dead-or-alive-the-looters"
+          ],
+          "maxEntriesPerItem": 8,
+          "ignoreYear": true,
+          "maxEntries": 12
+        },
+        {
+          "query": "(identifier:(bat-masterson-pd OR Bat_Masterson_-_Stampede_At_Tent_City OR BatMasterson-TheFighter OR lawman.-s-01-e-* OR the-texan-s-0* OR the-texan-sd OR 20220809_20220809_0654)) AND -subject:(xxx OR nsfw OR erotica OR erotic OR fetish OR sexploitation OR porn OR pornography OR softcore OR hentai OR ecchi OR nudity OR naturism) AND -title:(nsfw OR xxx OR porn OR hentai OR erotic OR nude OR naked OR topless OR sexy OR nudist OR naturisme OR tabou OR taboo OR \"real sex\" OR stripper) AND -language:(spa OR por OR pol OR fre OR ger OR ita OR rus OR chi OR hin OR kor OR tur OR ara OR dut OR jpn) AND -title:(latino OR dublado OR legendado OR castellano OR \"pt-br\" OR hindi OR german OR deutsch OR italiano OR español OR espanol OR \"lektor pl\" OR Коломбо) AND -collection:(tvnews OR movie_trailers OR mirrortube OR fringe OR deemphasize OR podcasts OR gamevideos OR bliptv OR funnyordie OR game_replays OR us_congress) AND -identifier:(youtube-* OR yt_* OR twitter-* OR g4tv.com-* OR CLE-* OR NJY-* OR VHS-0* OR mubd1234ama-*) AND -title:(trailer OR promo OR promos OR teaser OR commercial OR commercials OR credits OR intro OR opening OR bumper OR parody OR spoof OR \"vhs tape\" OR \"vhs fb\" OR \"random tv\" OR \"taped over\" OR review OR reaction OR \"every movie ever\" OR longplay OR mashup) AND -title:(colorized OR colourized OR \"in color\" OR \"in colour\" OR remastered OR reunion OR 197? OR 198? OR 199? OR 20??)",
+          "ignoreYear": true,
+          "maxEntries": 20,
+          "maxEntriesPerItem": 6
+        },
+        {
+          "query": "(identifier:(cheyenne-s-01-e-15-the-last-train-west OR httpsarchive.orgdownloadpdtv0184 OR cheyenne.-s-01-e-14.-johnny.-bravo OR cheyenne-s-01-e-05-the-outlander-1955_202501 OR cheyenne-s-01-e-14-johnny-bravo-1956)) AND -subject:(xxx OR nsfw OR erotica OR erotic OR fetish OR sexploitation OR porn OR pornography OR softcore OR hentai OR ecchi OR nudity OR naturism) AND -title:(nsfw OR xxx OR porn OR hentai OR erotic OR nude OR naked OR topless OR sexy OR nudist OR naturisme OR tabou OR taboo OR \"real sex\" OR stripper) AND -language:(spa OR por OR pol OR fre OR ger OR ita OR rus OR chi OR hin OR kor OR tur OR ara OR dut OR jpn) AND -title:(latino OR dublado OR legendado OR castellano OR \"pt-br\" OR hindi OR german OR deutsch OR italiano OR español OR espanol OR \"lektor pl\" OR Коломбо) AND -collection:(tvnews OR movie_trailers OR mirrortube OR fringe OR deemphasize OR podcasts OR gamevideos OR bliptv OR funnyordie OR game_replays OR us_congress) AND -identifier:(youtube-* OR yt_* OR twitter-* OR g4tv.com-* OR CLE-* OR NJY-* OR VHS-0* OR mubd1234ama-*) AND -title:(trailer OR promo OR promos OR teaser OR commercial OR commercials OR credits OR intro OR opening OR bumper OR parody OR spoof OR \"vhs tape\" OR \"vhs fb\" OR \"random tv\" OR \"taped over\" OR review OR reaction OR \"every movie ever\" OR longplay OR mashup) AND -title:(colorized OR colourized OR \"in color\" OR \"in colour\" OR remastered OR reunion OR 197? OR 198? OR 199? OR 20??)",
+          "ignoreYear": true,
+          "maxEntries": 12,
+          "maxEntriesPerItem": 6
+        },
+        {
+          "query": "(title:(\"wagon train\") AND collection:(classic_tv OR classic_tv_1950s OR classic_tv_1960s OR television OR television_inbox OR opensource_movies OR TheVideoCellarCollection OR vhstvshows)) AND -subject:(xxx OR nsfw OR erotica OR erotic OR fetish OR sexploitation OR porn OR pornography OR softcore OR hentai OR ecchi OR nudity OR naturism) AND -title:(nsfw OR xxx OR porn OR hentai OR erotic OR nude OR naked OR topless OR sexy OR nudist OR naturisme OR tabou OR taboo OR \"real sex\" OR stripper) AND -language:(spa OR por OR pol OR fre OR ger OR ita OR rus OR chi OR hin OR kor OR tur OR ara OR dut OR jpn) AND -title:(latino OR dublado OR legendado OR castellano OR \"pt-br\" OR hindi OR german OR deutsch OR italiano OR español OR espanol OR \"lektor pl\" OR Коломбо) AND -collection:(tvnews OR movie_trailers OR mirrortube OR fringe OR deemphasize OR podcasts OR gamevideos OR bliptv OR funnyordie OR game_replays OR us_congress) AND -identifier:(youtube-* OR yt_* OR twitter-* OR g4tv.com-* OR CLE-* OR NJY-* OR VHS-0* OR mubd1234ama-*) AND -title:(trailer OR promo OR promos OR teaser OR commercial OR commercials OR credits OR intro OR opening OR bumper OR parody OR spoof OR \"vhs tape\" OR \"vhs fb\" OR \"random tv\" OR \"taped over\" OR review OR reaction OR \"every movie ever\" OR longplay OR mashup) AND -title:(colorized OR colourized OR \"in color\" OR \"in colour\" OR remastered OR reunion OR 197? OR 198? OR 199? OR 20??) AND -title:(wackiest OR edsel OR 1976 OR \"season 6\" OR \"s 06\")",
+          "ignoreYear": true,
+          "maxEntries": 14,
+          "maxEntriesPerItem": 6
+        },
+        {
+          "query": "(title:(\"rawhide disk\")) AND -subject:(xxx OR nsfw OR erotica OR erotic OR fetish OR sexploitation OR porn OR pornography OR softcore OR hentai OR ecchi OR nudity OR naturism) AND -title:(nsfw OR xxx OR porn OR hentai OR erotic OR nude OR naked OR topless OR sexy OR nudist OR naturisme OR tabou OR taboo OR \"real sex\" OR stripper) AND -language:(spa OR por OR pol OR fre OR ger OR ita OR rus OR chi OR hin OR kor OR tur OR ara OR dut OR jpn) AND -title:(latino OR dublado OR legendado OR castellano OR \"pt-br\" OR hindi OR german OR deutsch OR italiano OR español OR espanol OR \"lektor pl\" OR Коломбо) AND -collection:(tvnews OR movie_trailers OR mirrortube OR fringe OR deemphasize OR podcasts OR gamevideos OR bliptv OR funnyordie OR game_replays OR us_congress) AND -identifier:(youtube-* OR yt_* OR twitter-* OR g4tv.com-* OR CLE-* OR NJY-* OR VHS-0* OR mubd1234ama-*) AND -title:(trailer OR promo OR promos OR teaser OR commercial OR commercials OR credits OR intro OR opening OR bumper OR parody OR spoof OR \"vhs tape\" OR \"vhs fb\" OR \"random tv\" OR \"taped over\" OR review OR reaction OR \"every movie ever\" OR longplay OR mashup) AND -title:(colorized OR colourized OR \"in color\" OR \"in colour\" OR remastered OR reunion OR 197? OR 198? OR 199? OR 20??)",
+          "ignoreYear": true,
+          "maxEntries": 22,
+          "maxEntriesPerItem": 1
+        },
+        {
+          "query": "(title:(trackdown OR \"restless gun\" OR \"26 men\" OR \"tombstone territory\" OR \"shotgun slade\" OR \"black saddle\" OR \"johnny ringo\" OR \"sheriff of cochise\" OR \"tales of wells fargo\" OR \"u.s. marshal\") AND collection:(classic_tv OR classic_tv_1950s OR classic_tv_1960s OR television OR television_inbox OR opensource_movies OR TheVideoCellarCollection OR vhstvshows)) AND -subject:(xxx OR nsfw OR erotica OR erotic OR fetish OR sexploitation OR porn OR pornography OR softcore OR hentai OR ecchi OR nudity OR naturism) AND -title:(nsfw OR xxx OR porn OR hentai OR erotic OR nude OR naked OR topless OR sexy OR nudist OR naturisme OR tabou OR taboo OR \"real sex\" OR stripper) AND -language:(spa OR por OR pol OR fre OR ger OR ita OR rus OR chi OR hin OR kor OR tur OR ara OR dut OR jpn) AND -collection:(tvnews OR movie_trailers OR mirrortube OR fringe OR deemphasize OR podcasts OR gamevideos OR bliptv OR funnyordie OR game_replays OR us_congress) AND -identifier:(youtube-* OR yt_* OR twitter-* OR g4tv.com-* OR CLE-* OR NJY-* OR VHS-0* OR mubd1234ama-*) AND -title:(trailer OR promo OR promos OR teaser OR commercial OR commercials OR credits OR intro OR opening OR bumper OR parody OR spoof OR \"vhs tape\" OR \"vhs fb\" OR \"random tv\" OR \"taped over\" OR review OR reaction OR \"every movie ever\" OR longplay OR mashup) AND -title:(colorized OR colourized OR \"in color\" OR \"in colour\" OR remastered OR reunion OR 197? OR 198? OR 199? OR 20??) AND -title:(matad OR uccidete OR \"stories of the century\" OR schlitz)",
+          "ignoreYear": true,
+          "maxEntries": 30,
+          "maxEntriesPerItem": 4
+        },
+        {
+          "query": "(title:(\"stories of the century\" OR \"death valley days\" OR \"frontier doctor\" OR \"jim bowie\") AND collection:(classic_tv OR classic_tv_1950s OR classic_tv_1960s OR television OR television_inbox OR opensource_movies OR TheVideoCellarCollection OR vhstvshows)) AND -subject:(xxx OR nsfw OR erotica OR erotic OR fetish OR sexploitation OR porn OR pornography OR softcore OR hentai OR ecchi OR nudity OR naturism) AND -title:(nsfw OR xxx OR porn OR hentai OR erotic OR nude OR naked OR topless OR sexy OR nudist OR naturisme OR tabou OR taboo OR \"real sex\" OR stripper) AND -language:(spa OR por OR pol OR fre OR ger OR ita OR rus OR chi OR hin OR kor OR tur OR ara OR dut OR jpn) AND -collection:(tvnews OR movie_trailers OR mirrortube OR fringe OR deemphasize OR podcasts OR gamevideos OR bliptv OR funnyordie OR game_replays OR us_congress) AND -identifier:(youtube-* OR yt_* OR twitter-* OR g4tv.com-* OR CLE-* OR NJY-* OR VHS-0* OR mubd1234ama-*) AND -title:(trailer OR promo OR promos OR teaser OR commercial OR commercials OR credits OR intro OR opening OR bumper OR parody OR spoof OR \"vhs tape\" OR \"vhs fb\" OR \"random tv\" OR \"taped over\" OR review OR reaction OR \"every movie ever\" OR longplay OR mashup) AND -title:(colorized OR colourized OR \"in color\" OR \"in colour\" OR remastered OR reunion OR 197? OR 198? OR 199? OR 20??) AND -title:(emperor)",
+          "ignoreYear": true,
+          "maxEntries": 24,
+          "maxEntriesPerItem": 3
+        },
+        {
+          "identifiers": [
+            "ALawmanIsBorn",
+            "AMansLand1932",
+            "A_Lust_To_Kill--1958",
+            "AbileneTown",
+            "ApacheRose",
+            "ArizonaBound",
+            "ArizonaDays1937",
+            "ArizonaGunfighter",
+            "ArizonaRound-up",
+            "ArizonaTrails",
+            "Arizona_Kid_1939",
+            "BadManOfDeadwood",
+            "Bar-ZBadMen",
+            "BattleofGreed",
+            "BattlingMarshal",
+            "BellsofRosarita",
+            "BellsofSanFernando",
+            "BelowTheBorder720p1942",
+            "BetweenMen720p1935",
+            "BigBoyRidesAgain",
+            "BigCalibre",
+            "BillyTheKidsFightingPals",
+            "Billy_the_Kid_-_Trapped",
+            "Billy_the_Kid_Wanted_1941",
+            "Billy_the_Kid_in_Santa_Fe_1941",
+            "BillytheKidReturns",
+            "BillytheKidinTexas",
+            "BlackAces",
+            "BrandedaCoward",
+            "FugitiveofthePlains",
+            "GunJustice",
+            "SantaFeBound",
+            "ShadowRanch1930-BuckJones",
+            "The_Star_Packer",
+            "WhenAMansAMan_626",
+            "aces_and_eights",
+            "alias_john_law",
+            "ambush_valley",
+            "american_empire",
+            "apache-rifles-1964_202606",
+            "angel_and_the_badman",
+            "RidersofDestiny_",
+            "BlueSteel",
+            "TheDawnRider"
+          ],
+          "maxEntriesPerItem": 1,
+          "ignoreYear": true,
+          "maxEntries": 14,
+          "label": "Classic western features"
+        },
+        {
+          "identifiers": [
+            "arizona_stage_coach",
+            "day-of-the-outlaw-1959",
+            "deadwood.-pass.-1933",
+            "i-shot-jesse-james-1949",
+            "my.-darling.-clementine.-1946.1080p.-blu-ray.x-264-amiable",
+            "outlaws_of_boulder_pass",
+            "pursued-1947",
+            "ringostar742_yahoo_1781",
+            "rogue_on_the_range",
+            "the-man-who-shot-liberty-valance-1962-4k",
+            "the-outcasts-of-poker-flat-1952",
+            "western-classics-the-silver-whip-1953-dale-robertson-rory-calhoun-s-xk-e-v-4-eds",
+            "westerncyclone",
+            "stagecoach-1939-john-ford",
+            "HighNoon_201603"
+          ],
+          "maxEntriesPerItem": 1,
+          "ignoreYear": true,
+          "maxEntries": 8,
+          "label": "Classic western features"
+        },
+        {
+          "identifiers": [
+            "AShotInTheDarkIPOD",
+            "Arrest_Bulldog_Drummond",
+            "EYES.IN.THE.NIGHT",
+            "Face_in_the_Fog_1936",
+            "GreenEyesIPOD",
+            "Mr.MotoTakesAVacation",
+            "Mr.MotosGamble",
+            "MrMotoInDangerIsland1939PeterLorre",
+            "MyGunIsQuick_201903",
+            "THEHOUSEOFFEARVideoQualityUpgrade",
+            "ThankYouMr.Moto",
+            "The.Ghost.Walks",
+            "TheFatMan1951",
+            "TheWomanInGreen1945",
+            "The_Death_Kiss",
+            "The_Kennel_Murder_Case_1933",
+            "brasher-doubloon-1947",
+            "father-brown-the-detective-1954-mys.-detec.-alec-guiness",
+            "just-off-broadway-1942",
+            "man-who-wouldnt-die-1942",
+            "murder-in-the-blue-room-1944-5-star-classic-mys-com-rom",
+            "my-name-is-julia-ross-1945",
+            "mysterious-intruder-1946",
+            "mysterystreet1950",
+            "pursuit-to-algiers",
+            "quiet-please-murder-1942_202008",
+            "sherlock-holmes-faces-death",
+            "so-dark-the-night-1946_202509",
+            "strangers-on-a-train-720p",
+            "the-argyle-secrets",
+            "the-falcon-in-mexico-1944",
+            "the-falcon-strikes-back-1943",
+            "think-fast-mr.-moto-1937"
+          ],
+          "maxEntriesPerItem": 1,
+          "ignoreYear": true,
+          "maxEntries": 12,
+          "label": "Classic crime features"
+        }
+      ],
+      "excludeIdentifiers": [
+        "0251114_1101",
+        "1.HYPOBANDIT",
+        "20220809_20220809_0654",
+        "26-men-border-incident",
+        "589-frontier-horizon-wagon-train-bonanza-bob-newhart-news",
+        "59.-who-killed-nobody-somehow-antennae",
+        "BurkesLawAkaAmosBurkeSecretAgent",
+        "DangerousAssignment1952",
+        "DangerousAssignment1952Ep13-22",
+        "DangerousAssignment1952Ep23-33",
+        "DangerousAssignment1952Eps1-12",
+        "Dragnet-SyOliver",
+        "Dragnet-SyOliver_563",
+        "Dragnet-TheBigDeal",
+        "Dragnet1951",
+        "DragnetTheHumanBomb",
+        "ElleryQueenSeries",
+        "FrontierDoctorMysteryOfTheBlackStallion_201509",
+        "FrontierDoctorMysteryOfTheBlackStallion_201603",
+        "Heart_Is_a_Handout--Checkmate",
+        "PhilipMarloweTheUglyDuckling_201402",
+        "ShotgunSladeBacktrack",
+        "ShotgunSladeCrossedGuns",
+        "TheLawlessYears-Episode01-TheNickJosephStory1959_92",
+        "TrackdownTheEndOfTheWorld1958360p_20181206",
+        "WagonTrain-AliasBillHawks_806",
+        "at_20251128",
+        "bat-masterson-pd",
+        "burkes-law-s-01",
+        "burkes-law-s-01_202312",
+        "burkes-law-s-02-e",
+        "children-of-the-wagon-train-1960",
+        "classic-tv-sea-hunt-1958-1959",
+        "cyberdump25",
+        "dragnet-maniac-murdererer",
+        "dragnet-music-video-city-of-crime",
+        "dragnet_big_no_rain_complete_episode_youtube_67_171_158",
+        "dragnet_the_big_family_new_complete_episode_youtube_67_171_158",
+        "dragnet_the_big_smoke_youtube_67_171_158",
+        "dragnet_the_big_wish_complete_youtube_67_171_158",
+        "highway-patrol-00-in-prison-break",
+        "naked-city-s-02-e-04-down-the-long-night",
+        "richard_diamond_-_1x02_custodyclean",
+        "sea-hunt-1x-01",
+        "sea-hunt-1x-06",
+        "the-texan-s-01-e-02-the-man-with-the-solid-gold-star",
+        "the-texan-s-01-e-02-the-man-with-the-solid-gold-star_202512",
+        "theriflemanpd",
+        "wagon-train-the-john-cameron-story",
+        "wagon-train_202007",
+        "watchvpxucrdypkcq",
+        "you-cut-20250427-114235148"
+      ]
     }
   ]
 }
