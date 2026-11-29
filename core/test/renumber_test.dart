@@ -123,15 +123,15 @@ void main() {
   group('bundled layout', () {
     final config = parseChannelConfig(File('../player/assets/channels.json').readAsStringSync());
     final bundled = jsonDecode(File('../player/assets/renumber_map.json').readAsStringSync()) as Map<String, dynamic>;
-    // Layout 7 blocks (inclusive).
+    // Layout 8 blocks (inclusive).
     const blocks = {
-      'Kids & Animation': (2, 9),
-      'Movies': (10, 21),
-      'Comedy & Variety': (22, 35),
-      'Drama & Classic TV': (36, 47),
-      'News & Docs': (48, 58),
-      'Music': (59, 66),
-      'Sports': (67, 78),
+      'Kids & Animation': (2, 10),
+      'Movies': (11, 22),
+      'Comedy & Variety': (23, 36),
+      'Drama & Classic TV': (37, 49),
+      'News & Docs': (50, 59),
+      'Music': (60, 67),
+      'Sports': (68, 78),
       'World & Lifestyle': (79, 92),
     };
 
@@ -140,56 +140,55 @@ void main() {
       expect(numbers.toSet(), hasLength(numbers.length));
       expect(numbers, [...numbers]..sort());
       for (final c in config.channels) {
-        if (c.number == 93) continue; // Badge: temp number until the next layout renumber
         final (lo, hi) = blocks[c.genre]!;
         expect(c.number >= lo && c.number <= hi, isTrue, reason: '${c.number} ${c.name} (${c.genre})');
       }
     });
 
-    test('renumber_map.json is one-to-one and lands on the channel numbers; only channels new since layout 6 are unmapped', () {
+    test('renumber_map.json is one-to-one and lands on the channel numbers; only channels new since layout 7 are unmapped', () {
       final values = (bundled['oldToNew'] as Map).values.cast<int>().toList();
       expect(values.toSet(), hasLength(values.length));
       final numbers = {for (final c in config.channels) c.number};
       expect(numbers.containsAll(values), isTrue);
-      // added after layout 6: Sizzle 84 (2026-11-24), Badge 93 (temp, 2026-11-28)
-      expect(numbers.difference(values.toSet()), {84, 93});
+      // added after layout 7: Inkwell 10, Badge 49 (2026-11-28)
+      expect(numbers.difference(values.toSet()), {10, 49});
       final keys = (bundled['oldToNew'] as Map).keys.map((k) => int.parse(k as String)).toSet();
-      expect(keys, hasLength(86)); // every layout-6 channel
-      expect(keys.where((n) => n > 90), isEmpty);
-      expect(bundled['layout'], 7);
+      expect(keys, hasLength(87)); // every layout-7 channel
+      expect(keys.where((n) => n > 91), isEmpty);
+      expect(bundled['layout'], 8);
     });
 
-    test('layout 6 -> 7 sample: Sweat..Telly shift up one, nothing lands on Sizzle', () {
+    test('layout 7 -> 8 sample: Inkwell takes 10 and Badge 49, blocks shift, nothing lands on them', () {
       final m = jsonEncode(bundled);
-      // layout 6: 2 Funnies, 83 Simmer, 84 Sweat, 89 Notice, 90 Telly
-      for (final n in [2, 83, 84, 89, 90]) {
+      // layout 7: 2 Funnies, 10 Drive-In, 36 Rerun, 48 Newsdesk, 59 Twang, 76 Hooligan, 91 Telly
+      for (final n in [2, 10, 36, 48, 59, 76, 91]) {
         f('pools/pool-$n.json').writeAsStringSync('pool of old $n');
-        f('days/day-$n-2026-11-24.json').writeAsStringSync('day of old $n');
+        f('days/day-$n-2026-11-28.json').writeAsStringSync('day of old $n');
       }
-      f('layout_version').writeAsStringSync('6');
+      f('layout_version').writeAsStringSync('7');
       f('settings.json').writeAsStringSync(jsonEncode({
-        'favorites': [83, 90, 2],
-        'lastChannel': 84,
-        'parental': {'locked': [89], 'lockOn': true},
+        'favorites': [10, 48, 2],
+        'lastChannel': 36,
+        'parental': {'locked': [59], 'lockOn': true},
       }));
-      f('wrong_items.json').writeAsStringSync(jsonEncode({'90': ['a']}));
+      f('wrong_items.json').writeAsStringSync(jsonEncode({'76': ['a']}));
 
-      expect(migrateLayout(dir, m), contains('10 pool/day files renumbered, 0 of removed channels deleted'));
-      for (final (o, n) in [(2, 2), (83, 83), (84, 85), (89, 90), (90, 91)]) {
+      expect(migrateLayout(dir, m), contains('14 pool/day files renumbered, 0 of removed channels deleted'));
+      for (final (o, n) in [(2, 2), (10, 11), (36, 37), (48, 50), (59, 60), (76, 77), (91, 91)]) {
         expect(read('pools/pool-$n.json'), 'pool of old $o');
-        expect(read('days/day-$n-2026-11-24.json'), 'day of old $o');
+        expect(read('days/day-$n-2026-11-28.json'), 'day of old $o');
       }
-      expect(config.channel(83)!.name, 'Simmer');
-      expect(config.channel(84)!.name, 'Sizzle');
-      expect(config.channel(85)!.name, 'Sweat');
-      expect(config.channel(91)!.name, 'Telly');
-      expect(f('pools/pool-84.json').existsSync(), isFalse, reason: 'new channel 84 starts empty');
+      expect(config.channel(10)!.name, 'Inkwell');
+      expect(config.channel(11)!.name, 'Drive-In');
+      expect(config.channel(49)!.name, 'Badge');
+      expect(config.channel(50)!.name, 'Newsdesk');
+      expect(f('pools/pool-10.json').existsSync(), isFalse, reason: 'new channel 10 starts empty');
       final s = jsonDecode(read('settings.json')) as Map<String, dynamic>;
-      expect(s['favorites'], [2, 83, 91]);
-      expect(s['lastChannel'], 85);
-      expect(s['parental'], {'locked': [90], 'lockOn': true});
-      expect(jsonDecode(read('wrong_items.json')), {'91': ['a']});
-      expect(read('layout_version'), '7');
+      expect(s['favorites'], [2, 11, 50]);
+      expect(s['lastChannel'], 37);
+      expect(s['parental'], {'locked': [60], 'lockOn': true});
+      expect(jsonDecode(read('wrong_items.json')), {'77': ['a']});
+      expect(read('layout_version'), '8');
       expect(migrateLayout(dir, m), isNull);
     });
 
