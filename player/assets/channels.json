@@ -1433,7 +1433,8 @@
     "due-south-1994-98",
     "due-south-1994-99",
     "due-south-s1",
-    "due-south-s2"
+    "due-south-s2",
+    "star-trek-25th-anniversary-special"
   ],
   "channels": [
     {
@@ -6629,14 +6630,6 @@
             "star-trek-enterprise-complete"
           ],
           "maxEntriesPerItem": 100,
-          "ignoreYear": true,
-          "tag": "newch_j"
-        },
-        {
-          "identifiers": [
-            "star-trek-25th-anniversary-special"
-          ],
-          "maxEntriesPerItem": 1,
           "ignoreYear": true,
           "tag": "newch_j"
         }
