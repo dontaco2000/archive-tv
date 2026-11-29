@@ -165,7 +165,9 @@ class SnapshotStore {
     final (saved, blocks) = snap;
     final order = inShuffle == null ? saved : saved.where(inShuffle).toList();
     if (order.isNotEmpty || blocks.isNotEmpty) {
-      _days[key] = snap; // empty days are not cached: the pool may fill later
+      // Empty days and days read while the pool is still empty are not cached: the pool may fill later
+      // (a day cached against an empty pool skipped the foreign-day check and kept airing nothing).
+      if (pool.isNotEmpty) _days[key] = snap;
       if (dirty) {
         _writeJson(
             f,
