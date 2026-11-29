@@ -25,7 +25,7 @@ A retro "satellite TV" app. It plays video from the [Internet Archive](https://a
 ## Features
 
 ### Live channels
-- **80 channels**, each themed, grouped by number: 2-9 Kids & Animation, 10-21 Movies, 22-35 Comedy & Variety, 36-47 Drama & Classic TV, 48-58 News & Docs, 59-64 Music, 65-76 Sports, 77-90 World & Lifestyle.
+- **89 channels**, each themed, grouped by number: 2-10 Kids & Animation, 11-22 Movies, 23-36 Comedy & Variety, 37-49 Drama & Classic TV, 50-59 News & Docs, 60-67 Music, 68-78 Sports, 79-92 World & Lifestyle.
 - **Clock-synced**: every channel has a schedule built from Internet Archive items, and what is "on" depends on the time of day, like real TV. Tune in mid-show; it is the same moment for everyone with the same channel data.
 - **Programming blocks**: serial blocks (prime-time shows run in order), themed time blocks (for example Saturday-morning cartoons, Friday-night creature features, weekend sports), and rare-item scheduling (a big event airs once a day or as a Sunday marathon).
 - A "BUILDING..." notice while a channel's pool is first built, a "STAND BY..." card between programs, and NO SIGNAL when a stream can't be reached. Missing or deleted files are detected, retried weekly, and dropped for good after repeated failures.
