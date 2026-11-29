@@ -58,7 +58,7 @@ Future<void> main(List<String> a) async {
     if (ch.sources.isEmpty) continue;
     final api = Tracking(client, ch.sources);
     final sw = Stopwatch()..start();
-    final pool = await buildPool(ch, config, api, concurrency: 4, log: (m) => stderr.writeln(m));
+    final pool = await buildPool(ch, config, api, concurrency: 3, log: (m) => stderr.writeln(m));
     final h = pool.fold(0.0, (s, e) => s + e.durationSeconds) / 3600;
     print('${ch.number} ${ch.name}: ${pool.length} entries, ${h.toStringAsFixed(1)} h, ${sw.elapsed.inSeconds} s');
     File('${out.path}/${ch.number}.tsv').writeAsStringSync(const LineSplitter()

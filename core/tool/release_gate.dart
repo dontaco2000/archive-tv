@@ -4,6 +4,8 @@
 // source still finds something on the live Archive (3 searches at a time), and the Android seed pools
 // (exactly the configured channels, each >= minContentHours; item share > 8% and adult/junk titles are
 // warnings). Writes a markdown report; exit code 1 if anything FAILs.
+// --colour=<item_colour.json> (default ../../_build/bw/item_colour.json, from _buildw\itemcolour.py): warns when a
+// channel without "blackAndWhite": true has an item (or a file of a mixed item) classified B&W in its seed pool.
 import 'dart:convert';
 import 'dart:io';
 
@@ -102,7 +104,18 @@ Future<void> main(List<String> args) async {
   final missing = want.difference(seeded.keys.toSet()), extra = seeded.keys.toSet().difference(want);
   if (missing.isNotEmpty) fails.add('seed pools missing channels: ${(missing.toList()..sort()).join(', ')}');
   if (extra.isNotEmpty) fails.add('seed pools have unconfigured channels: ${(extra.toList()..sort()).join(', ')}');
-  final suspects = <String>[];
+  final suspects = <String>[], bwWarns = <String>[];
+  final colourFile = File(opt('colour') ?? '../../_build/bw/item_colour.json');
+  final colour = colourFile.existsSync() ? jsonDecode(colourFile.readAsStringSync()) as Map<String, dynamic> : null;
+  final bwOk = {for (final ch in (raw['channels'] as List).cast<Map<String, dynamic>>()) if (ch['blackAndWhite'] == true) ch['number'] as int};
+  notes.add(colour == null
+      ? 'B&W check skipped (${colourFile.path} not found)'
+      : 'B&W check: ${colour.length} classified items; B&W channels: ${(bwOk.toList()..sort()).join(', ')}');
+  bool isBw(Entry e) {
+    final r = colour?[e.itemId] as Map<String, dynamic>?;
+    final v = r?['final']; // written by _build\bw\finalize.py (thresholds + eye-checked overrides)
+    return v == 'bw' || (v == 'mixed' && (r!['finalBwFiles'] as List).contains(e.file));
+  }
   for (final c in chans) {
     final pool = seeded[c.number];
     if (pool == null) continue;
@@ -130,6 +143,18 @@ Future<void> main(List<String> args) async {
         warns.add('${c.number} ${c.name}: item $key is ${(100 * value / shuffledTotal).toStringAsFixed(1)}% of the pool');
       }
     }
+    if (colour != null && !bwOk.contains(c.number)) {
+      final bw = served.where(isBw).toList();
+      if (bw.isNotEmpty) {
+        final ids = {for (final e in bw) e.itemId};
+        bwWarns.add('${c.number} ${c.name}: ${(bw.fold(0.0, (s, e) => s + e.durationSeconds) / 3600).toStringAsFixed(1)} h '
+            'B&W in the seed pool (${ids.length} items: ${ids.take(5).join(', ')}${ids.length > 5 ? ', ...' : ''})');
+      }
+      final unknown = {for (final e in served) if (!colour.containsKey(e.itemId)) e.itemId};
+      if (unknown.isNotEmpty) {
+        notes.add('${c.number} ${c.name}: ${unknown.length} seed items not colour-checked yet (run _build\\bw\\itemcolour.py)');
+      }
+    }
     for (final e in served) {
       final m = _suspect.firstMatch(e.title);
       if (m != null) suspects.add('${c.number} ${c.name}: "${e.title}" (${e.itemId}) [${m[0]}]');
@@ -142,7 +167,7 @@ Future<void> main(List<String> args) async {
     ..writeln('# Release gate: ${ok ? 'PASS' : 'FAIL'}')
     ..writeln()
     ..writeln('Run ${DateTime.now().toIso8601String().substring(0, 16)}. ${fails.length} fail, ${warns.length} warn, '
-        '${suspects.length} suspect titles.')
+        '${suspects.length} suspect titles, ${bwWarns.length} channels with B&W.')
     ..writeln()
     ..writeln('## Summary')
     ..writeAll([for (final n in notes) '- $n\n'])
@@ -153,9 +178,12 @@ Future<void> main(List<String> args) async {
     ..writeln('## WARN: item over 8% of a channel (${warns.length})')
     ..writeAll([for (final w in warns..sort()) '- $w\n'])
     ..writeln()
+    ..writeln('## WARN: black-and-white in a colour channel (${bwWarns.length})')
+    ..writeAll([for (final w in bwWarns) '- $w\n'])
+    ..writeln()
     ..writeln('## Suspect titles in seed pools, report only (${suspects.length})')
     ..writeAll([for (final s in suspects) '- $s\n']);
   reportFile.writeAsStringSync(out.toString());
-  stdout.writeln('release gate: ${ok ? 'PASS' : 'FAIL'} (${fails.length} fail, ${warns.length} warn, ${suspects.length} suspect) -> ${reportFile.path}');
+  stdout.writeln('release gate: ${ok ? 'PASS' : 'FAIL'} (${fails.length} fail, ${warns.length} warn, ${bwWarns.length} B&W, ${suspects.length} suspect) -> ${reportFile.path}');
   exitCode = ok ? 0 : 1;
 }
