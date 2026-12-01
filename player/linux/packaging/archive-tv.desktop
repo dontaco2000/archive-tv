@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Archive TV
+Comment=Retro satellite TV from the Internet Archive
+Exec=archive-tv
+Icon=archive-tv
+Terminal=false
+Categories=AudioVideo;Video;Player;TV;
+StartupWMClass=com.archivetv.archive_tv_player

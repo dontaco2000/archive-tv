@@ -1,0 +1,10 @@
+#!/bin/sh
+# Launcher for Archive TV. Lives next to the "bundle" folder (works from the tarball and from /opt/archive-tv via a symlink).
+here="$(dirname "$(readlink -f "$0")")"
+# No GPU render device (a VM, or a box without graphics drivers): use software video, because hardware
+# decoding (libva) and GPU output can crash there. Set ARCHIVETV_SOFTWARE_VIDEO=1 yourself to force it;
+# leave it unset on a normal desktop.
+if [ -z "${ARCHIVETV_SOFTWARE_VIDEO+x}" ] && ! ls /dev/dri/renderD* >/dev/null 2>&1; then
+  export ARCHIVETV_SOFTWARE_VIDEO=1
+fi
+exec "$here/bundle/archive_tv_player" "$@"

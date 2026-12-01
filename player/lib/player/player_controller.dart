@@ -13,13 +13,17 @@ import 'captions.dart';
 import 'picture.dart';
 import 'stall_watch.dart';
 
+/// Linux in a VM or without a GPU (the package launcher sets this when there is no /dev/dri render node, or the user does):
+/// no hardware decode and no GPU video output, since libva/EGL can crash there. Costs CPU, fine for SD video.
+final bool softwareVideo = Platform.environment.containsKey('ARCHIVETV_SOFTWARE_VIDEO');
+
 /// Owns the single libmpv player. `tune` shows STAND BY, opens the airing file
 /// at its offset, and clears STAND BY on the first frame.
 class PlayerController extends ChangeNotifier {
   final TvEngine engine;
   // bufferSize is mpv's forward and back demuxer cache each; 1 GB Android sticks get half.
   final Player player = Player(configuration: PlayerConfiguration(bufferSize: (Platform.isAndroid ? 8 : 16) << 20));
-  late final VideoController video = VideoController(player);
+  late final VideoController video = VideoController(player, configuration: VideoControllerConfiguration(enableHardwareAcceleration: !softwareVideo));
   final void Function(String) log;
 
   /// mpv commands for captions; replaceable in tests (no libmpv there).
@@ -57,7 +61,7 @@ class PlayerController extends ChangeNotifier {
     if (native is NativePlayer) {
       mpv = (args) => native.command(args);
       // Fast start: small probe, hardware decoding, modest read-ahead.
-      native.setProperty('hwdec', 'auto');
+      native.setProperty('hwdec', softwareVideo ? 'no' : 'auto');
       native.setProperty('demuxer-readahead-secs', '6');
       native.setProperty('cache-secs', '10');
       native.setProperty('demuxer-lavf-probesize', '262144');
@@ -447,7 +451,7 @@ class PlayerController extends ChangeNotifier {
     final native = player.platform;
     if (native is! NativePlayer) return;
     await native.setProperty('vf', '').catchError((Object _) {});
-    await native.setProperty('hwdec', _hwdec = 'auto').catchError((Object _) {});
+    await native.setProperty('hwdec', _hwdec = softwareVideo ? 'no' : 'auto').catchError((Object _) {});
   }
 
   /// Turns mpv's border detector (vf) on or off for the setting. Never throws.
@@ -455,7 +459,7 @@ class PlayerController extends ChangeNotifier {
     final native = player.platform;
     if (native is! NativePlayer) return;
     final vf = _detecting ? cropdetectFilter : '';
-    final hw = pictureHwdec(detecting: vf.isNotEmpty);
+    final hw = softwareVideo ? 'no' : pictureHwdec(detecting: vf.isNotEmpty);
     try {
       // media_kit's VideoController sets hwdec=auto once when it is created (first build of the screen,
       // after main() applied the Picture setting): wait for that, or it silently undoes auto-copy and the

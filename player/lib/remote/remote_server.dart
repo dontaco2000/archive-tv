@@ -76,11 +76,11 @@ class RemoteServer {
 
   RemoteServer(this.settings, {void Function(String)? log, bool? windows})
       : log = log ?? ((_) {}),
-        windows = windows ?? Platform.isWindows {
+        windows = windows ?? (Platform.isWindows || Platform.isLinux) { // Linux: the browser-window remote too
     if (this.windows) {
       launchWindow = openWindow;
     } else {
-      isWindowOpen = () => false; // no user32 on Android
+      isWindowOpen = () => false; // Android: no remote window
       closeWindow = () {};
     }
   }

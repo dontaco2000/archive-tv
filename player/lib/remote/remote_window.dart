@@ -31,6 +31,7 @@ Box placeRemote(Box tv, Box work, int w, int h) {
 /// Opens the remote as its own small window beside the TV (Edge or Chrome app mode, in their own
 /// profile), or brings an open one to the front. Falls back to the default browser.
 Future<void> openRemoteWindow(String url, {void Function(String)? log}) async {
+  if (Platform.isLinux) return _openRemoteLinux(url, log);
   final u = _User32();
   final existing = u.find(_title);
   var spot = u.spotBesideTv();
@@ -81,6 +82,7 @@ final _user32 = _User32(); // lazy: only touched on Windows
 
 /// True while the remote window is on screen, however it was opened (or handed to a running Edge).
 bool remoteWindowOpen() {
+  if (Platform.isLinux) return _linuxRemote != null;
   final h = _user32.find(_title);
   return h != 0 && _user32.visible(h);
 }
@@ -88,8 +90,53 @@ bool remoteWindowOpen() {
 /// Closes the remote window (found by its title, so also one Edge took over from another launch).
 /// Its Edge instance has its own profile, so closing its only window ends that process.
 void closeRemoteWindow() {
+  if (Platform.isLinux) {
+    _linuxRemote?.kill();
+    _linuxRemote = null;
+    return;
+  }
   final h = _user32.find(_title);
   if (h != 0) _user32.close(h);
+}
+
+/// Linux: the remote page in a small chromeless browser window (own profile, so the flags apply even with the
+/// user's browser open). Window placement is left to the window manager. No Chromium-family browser: Firefox, then the default browser.
+Process? _linuxRemote;
+const _linuxBrowsers = ['chromium', 'chromium-browser', 'google-chrome', 'google-chrome-stable', 'microsoft-edge', 'brave-browser'];
+
+Future<void> _openRemoteLinux(String url, void Function(String)? log) async {
+  if (_linuxRemote != null) return; // already open
+  final home = Platform.environment['HOME'] ?? '/tmp';
+  final args = [
+    '--app=$url',
+    '--window-size=$remoteWidth,$remoteHeight',
+    '--user-data-dir=$home/.local/share/ArchiveTV/remote-window',
+    '--no-first-run',
+    '--no-default-browser-check',
+  ];
+  for (final b in _linuxBrowsers) {
+    try {
+      final proc = await Process.start(b, args, mode: ProcessStartMode.inheritStdio);
+      _linuxRemote = proc;
+      unawaited(proc.exitCode.then((_) {
+        if (_linuxRemote == proc) _linuxRemote = null;
+      }));
+      log?.call('remote: opened with $b');
+      return;
+    } on ProcessException {
+      continue; // not installed
+    }
+  }
+  // Firefox has no app mode: a plain new window (a running Firefox hands it over and exits, so it can't be closed from here).
+  try {
+    await Process.start('firefox', ['--new-window', url], mode: ProcessStartMode.detached);
+    log?.call('remote: opened in a Firefox window');
+    return;
+  } on ProcessException {
+    // not installed
+  }
+  await Process.start('xdg-open', [url], mode: ProcessStartMode.detached); // default browser (can't be closed from here)
+  log?.call('remote: opened in the default browser');
 }
 
 List<String> _browserPaths() {

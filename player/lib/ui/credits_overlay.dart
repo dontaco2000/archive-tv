@@ -24,9 +24,10 @@ const creditsDisclaimer = 'We are not responsible for the content: Archive TV on
 
 /// Opens [target] (a web address or a folder) with Windows' default handler. Other platforms: nothing.
 Future<void> openExternal(String target, void Function(String) log) async {
-  if (!Platform.isWindows) return;
+  if (!Platform.isWindows && !Platform.isLinux) return;
   try {
-    await Process.start('explorer.exe', [target]); // default browser for a URL, Explorer for a folder
+    // default browser for a URL, Explorer / file manager for a folder
+    await Process.start(Platform.isWindows ? 'explorer.exe' : 'xdg-open', [target]);
   } on Object catch (e) {
     log('open $target failed: $e');
   }

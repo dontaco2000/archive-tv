@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:io' show Platform;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_inappwebview/flutter_inappwebview.dart';
@@ -21,6 +22,10 @@ bool weatherStarLight = false;
 /// Sets [webViewAvailable] (and the Windows environment); never throws: no WebView means native weather.
 Future<void> initWebView({required bool windows, required String dataDir, void Function(String)? log}) async {
   try {
+    if (Platform.isLinux) {
+      log?.call('no WebView on Linux: native weather screens');
+      return;
+    }
     if (windows) {
       final v = await WebViewEnvironment.getAvailableVersion();
       if (v == null) {
