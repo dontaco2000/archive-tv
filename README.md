@@ -3,14 +3,14 @@
 <p align="center">
 <a href="https://github.com/dontaco2000/archive-tv/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/dontaco2000/archive-tv?color=f87d28&label=release"></a>
 <a href="LICENSE"><img alt="License: GPL-3.0" src="https://img.shields.io/badge/license-GPL--3.0-3fa7a0"></a>
-<img alt="Platforms" src="https://img.shields.io/badge/platforms-Windows%20%7C%20Fire%20TV%20%7C%20Android-5a3a22">
+<img alt="Platforms" src="https://img.shields.io/badge/platforms-Windows%20%7C%20Linux%20%7C%20Fire%20TV%20%7C%20Android-5a3a22">
 </p>
 
 # Archive TV
 
 A retro "satellite TV" app. It plays video from the [Internet Archive](https://archive.org) as live, clock-synced channels with an on-screen guide, a menu, and a remote control. Turn it on and something is always "on", just like a TV.
 
-- **Windows** (primary) and **Android** (Fire TV, Android TV, phones and tablets).
+- **Windows** (primary), **Linux** (a `.deb` for Debian/Ubuntu and a tarball for any distro) and **Android** (Fire TV, Android TV, phones and tablets).
 - Built with Flutter, media_kit and libmpv. A pure-Dart core (`core/`) handles channels, pools and scheduling; the app is in `player/`.
 
 ## Screenshots
@@ -57,7 +57,7 @@ A retro "satellite TV" app. It plays video from the [Internet Archive](https://a
 ### Remotes
 - **TV remote / keyboard**:
 
-| Action | Remote | Keyboard (Windows) |
+| Action | Remote | Keyboard (Windows, Linux) |
 |---|---|---|
 | Channel up / down | Up / Down, or FF / Rew | Up / Down |
 | Volume | Left / Right | Left / Right |
@@ -73,9 +73,9 @@ A retro "satellite TV" app. It plays video from the [Internet Archive](https://a
 | Remote window | | R |
 | A/V sync | | `[` `]` and `\` |
 
-- **Visual remote window** (Windows): a small on-screen remote beside the TV, with Power, Mute, volume, channel, guide and more. Open it with R or from the menu.
-- **Phone remote**: scan the QR code in the menu (Remote > Phone remote) and control Archive TV from any phone browser on the same Wi-Fi, no app needed (Windows and Fire TV / Android TV). Off by default, LAN only, protected by a token in the QR code. An optional Wi-Fi remote on Windows can also use a PIN.
-- **Gamepad** support on Windows (XInput) and Android.
+- **Visual remote window** (Windows and Linux): a small on-screen remote, with Power, Mute, volume, channel, guide and more. Open it with R or from the menu. On Windows it opens beside the TV in an Edge or Chrome app window; on Linux it opens in a small Chromium, Chrome, Edge or Brave window (or a Firefox window, or your default browser, if none of those is installed).
+- **Phone remote**: scan the QR code in the menu (Remote > Phone remote) and control Archive TV from any phone browser on the same Wi-Fi, no app needed (Windows, Linux and Fire TV / Android TV). Off by default, LAN only, protected by a token in the QR code. An optional Wi-Fi remote on Windows can also use a PIN.
+- **Gamepad** support on Windows (XInput) and Android (not on Linux yet).
 - **Phone and tablet layout**: a 4:3 video box with a built-in remote; swipe up/down for channels, left/right for volume.
 
 ### Plex
@@ -96,6 +96,44 @@ A retro "satellite TV" app. It plays video from the [Internet Archive](https://a
 3. The Microsoft WebView2 runtime is downloaded automatically if your PC doesn't have it.
 4. An internet connection is required (every channel streams from archive.org). Channels build themselves on first run (a channel shows "BUILDING..." until ready) and refresh automatically every midnight. After an update you can press **Refresh channels** in the menu to pick up new content right away.
 
+**Linux (64-bit, x86_64)**
+
+Two downloads on the [releases page](https://github.com/dontaco2000/archive-tv/releases/latest). In the commands below, replace `0.9.34` with the version you downloaded.
+
+*Debian, Ubuntu, Linux Mint and other Debian-based distros: the `.deb`*
+
+```
+sudo apt install ./archive-tv_0.9.34_amd64.deb
+```
+
+`apt` fetches the libraries it needs (GTK 3, libmpv, EGL, GL). Then start **Archive TV** from your applications menu, or run `archive-tv` in a terminal. To remove it: `sudo apt remove archive-tv`.
+
+*Any other distro (Arch, Fedora, openSUSE and so on): the tarball*
+
+```
+tar -xzf archive-tv-0.9.34-linux-x64.tar.gz
+cd archive-tv-0.9.34-linux-x64
+./archive-tv
+```
+
+No install step: the folder runs from wherever you unpack it. It needs GTK 3, libmpv, EGL and GL from your distro:
+
+| Distro | Libraries |
+|---|---|
+| Arch, Manjaro, SteamOS | `sudo pacman -S gtk3 mpv` |
+| Fedora | `sudo dnf install gtk3 mpv-libs mesa-libEGL mesa-libGL` |
+| Debian, Ubuntu (without the .deb) | `sudo apt install libgtk-3-0 libmpv2 libegl1 libgl1` |
+
+To get a menu entry, copy `archive-tv.desktop` to `~/.local/share/applications/` and edit its `Exec=` and `Icon=` lines to the full path of the unpacked folder.
+
+Linux notes:
+
+- Settings and channel data are kept in `~/.local/share/com.archivetv.archive_tv_player/ArchiveTV`.
+- **Without a GPU** (a virtual machine, or a machine with no graphics driver) the launcher switches to software video by itself, because hardware decoding can crash there. To force it on any machine: `ARCHIVETV_SOFTWARE_VIDEO=1 ./archive-tv`.
+- The remote window (R key or the menu) wants a Chromium-family browser (`chromium`, `google-chrome`, `microsoft-edge` or `brave-browser`) for the small window. With none installed it falls back to a normal Firefox window or your default browser.
+- There is no WebView weather page on Linux; the native weather screens are used instead.
+- Sound uses whatever audio system your desktop has (PipeWire or PulseAudio).
+
 **Android**
 
 The APKs are signed with a debug key and must be sideloaded (they are not on any store). Pick the right file:
@@ -110,18 +148,20 @@ On a phone or tablet the video is a 4:3 box with an on-screen remote below or be
 ## Testing status
 
 - Windows: tested on real hardware.
+- **Linux: tested only in virtual machines** (Hyper-V): the `.deb` on Ubuntu 24.04 and the tarball on Arch Linux, each with video, sound and the remote window. It has **not** been tried on real hardware, so the hardware video decoding (GPU) path and a real sound card are untested. Fedora and Firefox as the remote window are also untested.
 - Fire Stick Lite: the 32-bit APK, TV layout, tested on a real device.
 - Phone remote (QR code, browser page): tested on a real iPhone against the Windows app; the Fire TV side of it is untested on a real network. Windows may ask to allow the app on private networks the first time you turn it on.
 - **The phone and tablet version (touch layout, 64-bit APK) was only tested in an emulator (BlueStacks), not on real phones or tablets.** Expect rough edges.
 
 ## Known limits
 
+- Linux has no WebView weather page, no gamepad support yet, and 64-bit x86 only (no ARM builds).
 - Android has no automatic black-bar cropping and no volume leveling (both need a fuller libmpv build).
 - Content comes and goes on the Internet Archive; Archive TV skips items that can't be reached and re-checks them weekly.
 
 ## Build from source
 
-Requires Flutter (see `player/pubspec.yaml` for the SDK version), and Visual Studio C++ build tools for Windows or the Android SDK and JDK 21 for Android.
+Requires Flutter (see `player/pubspec.yaml` for the SDK version), and Visual Studio C++ build tools for Windows, the Android SDK and JDK 21 for Android, or the GTK 3 / libmpv development packages for Linux (Ubuntu: `sudo apt install git curl clang cmake ninja-build pkg-config libgtk-3-dev libmpv-dev mpv`).
 
 ```
 cd core && dart test
@@ -129,6 +169,8 @@ cd ../player && flutter test
 flutter build windows --release
 flutter build apk --release --target-platform android-arm     # 32-bit
 flutter build apk --release --target-platform android-arm64   # 64-bit
+flutter build linux --release                                  # on Linux
+bash linux/packaging/package.sh                                # then: dist/ has the .deb and the tar.gz
 ```
 
 The Windows build downloads a full-featured `libmpv-2.dll` on first build (`player/windows/fetch_libmpv.ps1`, checksum verified). Channels are defined in `player/assets/channels.json`.
