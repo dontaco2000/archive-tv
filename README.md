@@ -81,6 +81,9 @@ A retro "satellite TV" app. It plays video from the [Internet Archive](https://a
 ### Plex
 - The companion project [archive-tv-server](https://github.com/dontaco2000/archive-tv-server) turns the same channels into a Plex Live TV tuner with a guide, a weather channel and guide music.
 
+### Roku
+- The companion project [archive-tv-roku](https://github.com/dontaco2000/archive-tv-roku) is a standalone Roku channel (sideloaded, no server needed) with the channel lineup, a guide, On Demand, a weather channel and a phone remote. Its lineup and schedule are its own, so they do not match this app's.
+
 ## Content disclaimer
 
 **We are not responsible for the content.** All video and audio comes from the Internet Archive (archive.org) and its uploaders. Archive TV only indexes and plays it. Archive TV is **not affiliated with or endorsed by the Internet Archive.** Some channels (such as Headliner, Teaser, Haunt and Bedlam) and the night-time blocks on many others can include mature content (strong language, violence, nudity, crude humor, sports like MMA); parental controls can lock them. The weather page is third-party (WeatherStar 4000+ by Matt Walsh, MIT) and weather data comes from Open-Meteo and the National Weather Service.
