@@ -140,6 +140,7 @@ void main() {
       expect(numbers.toSet(), hasLength(numbers.length));
       expect(numbers, [...numbers]..sort());
       for (final c in config.channels) {
+        if (c.number == 92) continue; // Tank TV: personal-favorites channel at the end of the lineup (user, 2026-12-02)
         final (lo, hi) = blocks[c.genre]!;
         expect(c.number >= lo && c.number <= hi, isTrue, reason: '${c.number} ${c.name} (${c.genre})');
       }
@@ -151,7 +152,7 @@ void main() {
       final numbers = {for (final c in config.channels) c.number};
       expect(numbers.containsAll(values), isTrue);
       // added after layout 7: Inkwell 10, Badge 49 (2026-11-28)
-      expect(numbers.difference(values.toSet()), {10, 49});
+      expect(numbers.difference(values.toSet()), {10, 49, 92}); // 92 Tank TV, added 2026-12-02
       final keys = (bundled['oldToNew'] as Map).keys.map((k) => int.parse(k as String)).toSet();
       expect(keys, hasLength(87)); // every layout-7 channel
       expect(keys.where((n) => n > 91), isEmpty);
