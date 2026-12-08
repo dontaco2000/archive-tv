@@ -94,6 +94,10 @@ class _TvScreenState extends State<TvScreen> {
     _shown = tv.channel;
     tv.addListener(_changed);
     tv.onLocked = _askUnlock;
+    tv.onAutoSoftware = () {
+      settings.softwareDecode = true; // the menu then shows SOFTWARE; saved like any setting change
+      _settingsChanged();
+    };
     tv.engine.poolsChanged.addListener(_poolsChanged);
     tv.engine.titlesChanged.addListener(_titlesChanged);
     if (!settings.noticeAccepted) mode = TvMode.about; // one-time content notice

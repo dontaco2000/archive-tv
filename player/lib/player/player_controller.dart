@@ -73,7 +73,8 @@ class PlayerController extends ChangeNotifier {
     // Sound problems are otherwise invisible: log mpv's audio-output errors and warnings.
     _logSub = player.stream.log.listen((l) {
       // Also audio filter (volume leveling) failures: mpv then drops the filter and plays unfiltered.
-      if (const {'ao', 'audio', 'af', 'lavfi', 'user_filter_wrapper'}.contains(l.prefix) ||
+      if ((const {'vd', 'vo', 'ffmpeg/video'}.contains(l.prefix) && (l.level == 'error' || l.level == 'warn')) ||
+          const {'ao', 'audio', 'af', 'lavfi', 'user_filter_wrapper'}.contains(l.prefix) ||
           l.text.toLowerCase().contains('audio device') ||
           l.text.contains('Disabling filter')) {
         this.log('mpv ${l.level} ${l.prefix}: ${l.text.trim()}');
@@ -258,6 +259,7 @@ class PlayerController extends ChangeNotifier {
       armed = true;
       await firstFrame.future.timeout(const Duration(seconds: 15));
       _watchCrop();
+      unawaited(_checkVideo(_generation));
     } finally {
       await sub.cancel();
       await errSub.cancel();
@@ -525,6 +527,28 @@ class PlayerController extends ChangeNotifier {
   /// (media_kit reads it when the screen first builds); later changes switch mpv's decoder on the file playing.
   bool softwareDecode = false;
 
+  /// Runs when [_checkVideo] switched to software decoding on its own (the screen saves the setting).
+  VoidCallback onAutoSoftware = () {};
+
+  /// Android, hardware decoding: 5 s into a file that has a video track, no decoded picture yet means this
+  /// device's hardware decoder gives sound but no picture (Nvidia Shield report). Switch to software for good
+  /// and open the program again. (A decoder that outputs frames the screen can't show is not caught here:
+  /// that is what the menu's Video decoding setting is for.)
+  Future<void> _checkVideo(int gen) async {
+    final native = player.platform;
+    if (!Platform.isAndroid || softwareDecode || softwareVideo || native is! NativePlayer) return;
+    await Future<void>.delayed(const Duration(seconds: 5));
+    if (gen != _generation || softwareDecode || standBy) return;
+    Future<String> prop(String name) => native.getProperty(name).catchError((Object _) => '');
+    if ((await prop('current-tracks/video/id')).isEmpty) return; // audio only (weather music)
+    if ((int.tryParse(await prop('video-params/w')) ?? 0) > 0) return; // pictures are coming out
+    if (gen != _generation) return;
+    log('video decoding: hardware decoder gave no picture after 5 s (hwdec ${await prop('hwdec-current')}), switching to software');
+    await setSoftwareDecode(true);
+    onAutoSoftware();
+    _reopen();
+  }
+
   Future<void> setSoftwareDecode(bool on) async {
     if (on == softwareDecode) return;
     softwareDecode = on;
@@ -548,7 +572,11 @@ class PlayerController extends ChangeNotifier {
     final native = player.platform;
     if (native is NativePlayer) await native.setProperty('af', '').catchError((Object _) {});
     notifyListeners();
-    if (!reopen) return;
+    if (reopen) _reopen();
+  }
+
+  /// Opens again what is on screen (live: as it airs now; On Demand: where it was).
+  void _reopen() {
     final c = channel, od = onDemand;
     if (c == null) return;
     if (od != null) {
