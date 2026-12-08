@@ -23,7 +23,7 @@ class PlayerController extends ChangeNotifier {
   final TvEngine engine;
   // bufferSize is mpv's forward and back demuxer cache each; 1 GB Android sticks get half.
   final Player player = Player(configuration: PlayerConfiguration(bufferSize: (Platform.isAndroid ? 8 : 16) << 20));
-  late final VideoController video = VideoController(player, configuration: VideoControllerConfiguration(enableHardwareAcceleration: !softwareVideo));
+  late final VideoController video = VideoController(player, configuration: VideoControllerConfiguration(enableHardwareAcceleration: !softwareVideo && !softwareDecode));
   final void Function(String) log;
 
   /// mpv commands for captions; replaceable in tests (no libmpv there).
@@ -519,6 +519,20 @@ class PlayerController extends ChangeNotifier {
     _resetCrop();
     await _setVf();
     if (!standBy) _watchCrop();
+  }
+
+  /// The Video decoding setting (Android): true = CPU decoding. Set before the first frame for the start-up value
+  /// (media_kit reads it when the screen first builds); later changes switch mpv's decoder on the file playing.
+  bool softwareDecode = false;
+
+  Future<void> setSoftwareDecode(bool on) async {
+    if (on == softwareDecode) return;
+    softwareDecode = on;
+    log('video decoding: ${on ? 'software' : 'hardware'}');
+    final native = player.platform;
+    if (native is! NativePlayer) return;
+    await video.platform.future; // media_kit sets hwdec when it creates the video output: go after it
+    await native.setProperty('hwdec', on || softwareVideo ? 'no' : 'auto-safe').catchError((Object _) {});
   }
 
   String? _leveling;

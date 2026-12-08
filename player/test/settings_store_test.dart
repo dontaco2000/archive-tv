@@ -22,6 +22,7 @@ void main() {
       ..muted = true
       ..startFullscreen = true
       ..cornerBug = false
+      ..softwareDecode = true
       ..favoritesOnly = true
       ..windowX = 10
       ..windowY = 20
@@ -36,6 +37,7 @@ void main() {
     expect(r.muted, false); // mute is never restored: the app always starts with sound
     expect(r.startFullscreen, true);
     expect(r.cornerBug, false);
+    expect(r.softwareDecode, true);
     expect(r.favoritesOnly, true);
     expect([r.windowX, r.windowY, r.windowW, r.windowH], [10, 20, 800, 600]);
     expect(r.fullscreen, true);
@@ -48,6 +50,7 @@ void main() {
     expect(s.favorites, isEmpty);
     expect(s.windowW, isNull);
     expect(s.cornerBug, false);
+    expect(s.softwareDecode, false);
   });
 
   test('corrupt JSON gives defaults', () {

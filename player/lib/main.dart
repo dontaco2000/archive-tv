@@ -193,6 +193,7 @@ Future<void> _main(List<String> args) async {
   itemInfoOf = (id) => engine.items[id]; // programme titles in every guide (guide_model.dart)
   engine.adultMode = settings.parental.adultMode; // parental "Late night adult mode"
   final tv = PlayerController(engine, log: log)..isLocked = ((c) => settings.parental.isLocked(c.number));
+  tv.softwareDecode = settings.softwareDecode; // before the screen builds the video output
   tv.setVolume(settings.muted ? 0 : settings.volume);
   unawaited(tv.setLeveling(settings.volumeLeveling));
   tv.captionsOn = settings.captionsOn;

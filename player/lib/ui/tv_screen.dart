@@ -512,6 +512,7 @@ class _TvScreenState extends State<TvScreen> {
     unawaited(tv.setLeveling(settings.volumeLeveling));
     unawaited(tv.setCaptions(settings.captionsOn));
     unawaited(tv.setPicture(settings.picture));
+    unawaited(tv.setSoftwareDecode(settings.softwareDecode));
     final r = widget.remote;
     if (r != null) {
       r.ensurePin(); // first LAN enable makes the PIN; saved below

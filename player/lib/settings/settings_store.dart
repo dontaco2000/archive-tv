@@ -12,6 +12,7 @@ class Settings {
   bool muted = false;
   bool startFullscreen = false;
   bool cornerBug = false; // spec 5.10: off by default
+  bool softwareDecode = false; // Android: decode video on the CPU (for devices that play sound but no picture)
   bool favoritesOnly = false;
   double? windowX, windowY, windowW, windowH;
   bool fullscreen = false;
@@ -61,6 +62,7 @@ class Settings {
         'volume': volume,
         'startFullscreen': startFullscreen,
         'cornerBug': cornerBug,
+        'softwareDecode': softwareDecode,
         'favoritesOnly': favoritesOnly,
         'windowX': windowX,
         'windowY': windowY,
@@ -95,6 +97,7 @@ class Settings {
     if (v != null) s.volume = v.clamp(0, 100).toDouble();
     s.startFullscreen = bool_('startFullscreen', s.startFullscreen);
     s.cornerBug = bool_('cornerBug', s.cornerBug);
+    s.softwareDecode = bool_('softwareDecode', s.softwareDecode);
     s.favoritesOnly = bool_('favoritesOnly', s.favoritesOnly);
     s.windowX = num_('windowX');
     s.windowY = num_('windowY');

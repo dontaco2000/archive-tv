@@ -14,12 +14,12 @@ const _panel = Color(0xE6101A5C); // same dark translucent blue as the guide
 const _yellow = Color(0xFFFFEB3B);
 const _cellBg = Color(0xFF1E2C8A);
 
-enum _Item { back, onDemand, favorite, favoritesOnly, volume, mute, leveling, captions, captionSize, picture, startFullscreen, cornerBug, block, wrongChannel, sleep, refresh, weatherMode, weatherLocation, openRemote, phoneRemote, remoteLan, remoteInfo, parental, lastError, deadLinks, openLog, openSettings, credits, about, close }
+enum _Item { back, onDemand, favorite, favoritesOnly, volume, mute, leveling, captions, captionSize, picture, decoding, startFullscreen, cornerBug, block, wrongChannel, sleep, refresh, weatherMode, weatherLocation, openRemote, phoneRemote, remoteLan, remoteInfo, parental, lastError, deadLinks, openLog, openSettings, credits, about, close }
 
 /// Top-level categories, in menu order, and the items each one opens.
 enum _Cat {
   channels('Channels & Guide', [_Item.onDemand, _Item.favorite, _Item.favoritesOnly, _Item.refresh]),
-  pictureSound('Picture & Sound', [_Item.volume, _Item.mute, _Item.leveling, _Item.picture, _Item.captions, _Item.captionSize, _Item.startFullscreen, _Item.cornerBug]),
+  pictureSound('Picture & Sound', [_Item.volume, _Item.mute, _Item.leveling, _Item.picture, _Item.decoding, _Item.captions, _Item.captionSize, _Item.startFullscreen, _Item.cornerBug]),
   weather('Weather', [_Item.weatherMode, _Item.weatherLocation]),
   remote('Remote', [_Item.openRemote, _Item.phoneRemote, _Item.remoteLan, _Item.remoteInfo]),
   tools('Sleep & Tools', [_Item.sleep, _Item.wrongChannel, _Item.block, _Item.lastError, _Item.deadLinks, _Item.openLog, _Item.openSettings]),
@@ -140,6 +140,7 @@ class MenuOverlayState extends State<MenuOverlay> {
   // Android TV is always fullscreen, so its menu has no window-mode item; the remote window is Windows only.
   bool _shown(_Item i) =>
       !(Platform.isAndroid && i == _Item.startFullscreen) &&
+      !(!Platform.isAndroid && i == _Item.decoding) && // desktop has ARCHIVETV_SOFTWARE_VIDEO instead
       !(widget.onOpenRemote == null && i == _Item.openRemote) &&
       !(widget.onPhoneRemote == null && i == _Item.phoneRemote) &&
       !(widget.onOpenRemote == null && widget.onPhoneRemote == null && i == _Item.remoteLan) &&
@@ -235,6 +236,8 @@ class MenuOverlayState extends State<MenuOverlay> {
         _change(() => s.muted = !s.muted);
       case _Item.startFullscreen:
         _change(() => s.startFullscreen = !s.startFullscreen);
+      case _Item.decoding:
+        _change(() => s.softwareDecode = !s.softwareDecode);
       case _Item.cornerBug:
         _change(() => s.cornerBug = !s.cornerBug);
       case _Item.block:
@@ -332,6 +335,7 @@ class MenuOverlayState extends State<MenuOverlay> {
       _Item.captionSize => 'Caption size ${'#' * s.captionSize}${'.' * (7 - s.captionSize)} ${s.captionSize}',
       _Item.picture => 'Picture: ${s.picture.toUpperCase()}',
       _Item.startFullscreen => 'Start fullscreen: ${_onOff(s.startFullscreen)}',
+      _Item.decoding => 'Video decoding: ${s.softwareDecode ? 'SOFTWARE' : 'HARDWARE'}',
       _Item.cornerBug => 'Corner bug: ${_onOff(s.cornerBug)}',
       _Item.block => 'Block this item',
       _Item.wrongChannel => 'Wrong channel for this program',
