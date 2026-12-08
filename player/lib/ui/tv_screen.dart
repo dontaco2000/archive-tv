@@ -1047,9 +1047,9 @@ class _TvScreenState extends State<TvScreen> {
           ),
       ];
 
-  /// ON DEMAND tag, "Next: ..." card and the sleep card.
+  /// ON DEMAND tag (only while the info banner is up, so it never burns in), "Next: ..." card and the sleep card.
   List<Widget> _tail() => [
-        if (tv.onDemand != null && !tv.standBy && _next == null)
+        if (tv.onDemand != null && _banner && !tv.standBy && _next == null)
           Positioned(
             top: 16,
             right: 16,
