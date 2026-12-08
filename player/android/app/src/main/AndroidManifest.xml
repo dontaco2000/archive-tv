@@ -39,6 +39,11 @@
         <meta-data
             android:name="flutterEmbedding"
             android:value="2" />
+        <!-- Skia/OpenGL instead of Impeller (Vulkan on Android 10+): the video texture drew black on an
+             Nvidia Shield (sound, menus fine). Android 9 devices like the Fire Stick Lite always used Skia. -->
+        <meta-data
+            android:name="io.flutter.embedding.android.EnableImpeller"
+            android:value="false" />
     </application>
     <!-- Required to query activities that can process text, see:
          https://developer.android.com/training/package-visibility and
