@@ -152,6 +152,8 @@ The APKs are signed with a debug key and must be sideloaded (they are not on any
 
 On a phone or tablet the video is a 4:3 box with an on-screen remote below or beside it. On a TV, use the remote's D-pad.
 
+**Updates:** Archive TV checks this repository's latest release when it starts (at most every 12 hours; one anonymous request to api.github.com, nothing else is sent) and shows an "Update available" card with **Update** and **Ignore**. On Windows, Update downloads the installer, runs it silently and starts the new version. On Android and Fire TV it downloads the APK and hands it to the system installer (the first time, Android asks you to allow Archive TV to install apps; the signing key is the same on every build, so it installs over the old one). On Linux it opens the release page. The menu (Sleep & Tools) has *Check for updates* and a switch to turn the start-up check off.
+
 ## Testing status
 
 - Windows: tested on real hardware.
