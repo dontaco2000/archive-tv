@@ -148,6 +148,8 @@ The APKs are signed with a debug key and must be sideloaded (they are not on any
 
 **Easiest on Fire TV / Android TV:** open the Downloader app and enter the code **8965927**. It installs `ArchiveTV-32bit.apk` straight from this repository's latest release (the code is a community-made short link, not run by this project).
 
+**TV remote controls:** Up/Down (or channel buttons) change channel, Left/Right change volume, **OK (the center button) opens the guide**, Menu opens the menu, Play/Pause mutes, Back closes whatever is open (a second Back exits).
+
 On a phone or tablet the video is a 4:3 box with an on-screen remote below or beside it. On a TV, use the remote's D-pad.
 
 ## Testing status
