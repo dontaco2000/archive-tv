@@ -39,6 +39,11 @@ class Settings {
   /// Evens out loudness between channels and programs: 'off', 'normal' or 'strong' (see [levelingFilter]).
   String volumeLeveling = 'normal';
 
+  /// In-app update check (GitHub releases): on/off, the version the user chose Ignore for, and when it last ran (ms).
+  bool updateCheck = true;
+  String? updateIgnored;
+  int? updateCheckedAt;
+
   /// The one-time content notice was shown and dismissed.
   bool noticeAccepted = false;
 
@@ -79,6 +84,9 @@ class Settings {
         'remoteToken': remoteToken,
         'volumeLeveling': volumeLeveling,
         'noticeAccepted': noticeAccepted,
+        'updateCheck': updateCheck,
+        'updateIgnored': updateIgnored,
+        'updateCheckedAt': updateCheckedAt,
         'captionsOn': captionsOn,
         'captionSize': captionSize,
         'picture': picture,
@@ -119,6 +127,9 @@ class Settings {
     if (token is String && RegExp(r'^[A-Za-z0-9_-]{16,64}$').hasMatch(token)) s.remoteToken = token;
     if (levelingModes.contains(j['volumeLeveling'])) s.volumeLeveling = j['volumeLeveling'] as String;
     s.noticeAccepted = bool_('noticeAccepted', s.noticeAccepted);
+    s.updateCheck = bool_('updateCheck', s.updateCheck);
+    if (j['updateIgnored'] is String) s.updateIgnored = j['updateIgnored'] as String;
+    if (j['updateCheckedAt'] is int) s.updateCheckedAt = j['updateCheckedAt'] as int;
     s.captionsOn = bool_('captionsOn', s.captionsOn);
     if (pictureModes.contains(j['picture'])) s.picture = j['picture'] as String;
     if (j['audioDelays'] is Map) {

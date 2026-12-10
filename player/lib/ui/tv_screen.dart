@@ -24,6 +24,7 @@ import '../settings/crash_log.dart';
 import '../settings/settings_file.dart';
 import '../settings/settings_store.dart';
 import '../settings/window_prefs.dart';
+import '../update/update_service.dart';
 import '../weather/weather.dart';
 import 'about_overlay.dart';
 import 'channel_logo.dart';
@@ -77,6 +78,15 @@ class _TvScreenState extends State<TvScreen> {
   final _focus = FocusNode();
   final _menu = GlobalKey<MenuOverlayState>(); // Android Back steps out of a menu category first
   final _http = http.Client(); // weather data
+  late final UpdateService _upd = UpdateService(
+    settings: settings,
+    save: () => widget.store.save(settings),
+    log: tv.log,
+    exitApp: () => windowManager.close(),
+    openPage: (u) => unawaited(openExternal(u, tv.log)),
+  );
+  Timer? _updStart, _updHide;
+  bool _updCard = false, _updShown = false; // the "Update available" card is up / was shown this run
 
   bool get _weather => tv.channel?.type == 'weatherstar';
 
@@ -101,6 +111,8 @@ class _TvScreenState extends State<TvScreen> {
     tv.engine.poolsChanged.addListener(_poolsChanged);
     tv.engine.titlesChanged.addListener(_titlesChanged);
     if (!settings.noticeAccepted) mode = TvMode.about; // one-time content notice
+    _upd.addListener(_updChanged);
+    _updStart = Timer(const Duration(seconds: 20), () => unawaited(_upd.check())); // after the first tune settles
     widget.remote
       ?..state = _remoteState
       ..volume = _setVolume
@@ -687,6 +699,31 @@ class _TvScreenState extends State<TvScreen> {
     });
   }
 
+  /// A newer release was found: show the card once per run (25 s), only while watching.
+  void _updChanged() {
+    if (!mounted) return;
+    if (_upd.offer != null && !_updShown && mode == TvMode.watch) {
+      _updShown = _updCard = true;
+      _updHide?.cancel();
+      _updHide = Timer(const Duration(seconds: 25), () {
+        if (mounted && !_upd.busy) setState(() => _updCard = false);
+      });
+    }
+    if (_upd.offer == null) _updCard = false;
+    if (_updCard && !_upd.busy && _upd.status != null) {
+      _updHide?.cancel(); // an error or "allow installs" note: leave it a moment, then drop the card
+      _updHide = Timer(const Duration(seconds: 10), () {
+        if (mounted && !_upd.busy) setState(() => _updCard = false);
+      });
+    }
+    setState(() {});
+  }
+
+  void _updIgnore() {
+    _upd.ignore();
+    setState(() => _updCard = false);
+  }
+
   KeyEventResult _onKey(FocusNode node, KeyEvent event) {
     if (event is KeyUpEvent) return KeyEventResult.ignored;
     // Pad buttons were already re-sent as keyboard keys (input/gamepad.dart); swallow the raw
@@ -698,6 +735,17 @@ class _TvScreenState extends State<TvScreen> {
     }
     final b = keyboardBindings[event.logicalKey];
     if (b == null) return KeyEventResult.ignored;
+    // The "Update available" card takes OK (update) and Back (ignore this version).
+    if (_updCard && mode == TvMode.watch && (b.action == TvAction.ok || b.action == TvAction.back)) {
+      if (event is! KeyRepeatEvent && !_upd.busy) {
+        if (b.action == TvAction.ok) {
+          unawaited(_upd.install());
+        } else {
+          _updIgnore();
+        }
+      }
+      return KeyEventResult.handled;
+    }
     // The "Next: ..." card takes OK (play now) and Back (cancel, return to live).
     if (_next != null && mode == TvMode.watch && (b.action == TvAction.ok || b.action == TvAction.back)) {
       if (event is KeyRepeatEvent) return KeyEventResult.handled;
@@ -852,6 +900,9 @@ class _TvScreenState extends State<TvScreen> {
     _remoteWatch?.cancel();
     _mouseTimer?.cancel();
     _sleepTimer?.cancel();
+    _updStart?.cancel();
+    _updHide?.cancel();
+    _upd.dispose();
     _focus.dispose();
     _http.close();
     super.dispose();
@@ -988,6 +1039,16 @@ class _TvScreenState extends State<TvScreen> {
             sleepStep: _sleepStep,
             sleepLeft: sleepMinutesLeft(_sleepAt, DateTime.now()),
             onParental: () => _openOverlay(TvMode.parental),
+            updateText: _upd.offer != null ? 'Update to ${_upd.offer!.version} (Enter)' : (_upd.status ?? 'Check for updates'),
+            onUpdate: () {
+              if (_upd.offer != null) {
+                _closeMenu();
+                setState(() => _updCard = true);
+                unawaited(_upd.install());
+              } else {
+                unawaited(_upd.check(force: true));
+              }
+            },
             onOpenSettingsFile: !Platform.isWindows || widget.store.textFile == null
                 ? null
                 : () {
@@ -1068,6 +1129,8 @@ class _TvScreenState extends State<TvScreen> {
             ),
           ),
         if (_next != null) NextCard(entry: _next!, secondsLeft: _nextLeft),
+        if (_updCard && _upd.offer != null && mode == TvMode.watch)
+          UpdateCard(version: _upd.offer!.version, status: _upd.status, canInstall: _upd.offer!.canInstall, onUpdate: () => unawaited(_upd.install()), onIgnore: _updIgnore),
         if (_sleepCard != null) SleepCard(secondsLeft: _sleepCard!),
       ];
 
@@ -1533,6 +1596,50 @@ class SleepCard extends StatelessWidget {
       ),
     ),
   );
+}
+
+/// "Update available" card (bottom centre): OK / Update installs, Back / Ignore skips this version.
+class UpdateCard extends StatelessWidget {
+  final String version;
+  final String? status;
+  final bool canInstall;
+  final VoidCallback onUpdate, onIgnore;
+  const UpdateCard({super.key, required this.version, required this.status, required this.canInstall, required this.onUpdate, required this.onIgnore});
+
+  @override
+  Widget build(BuildContext context) {
+    const style = TextStyle(color: Colors.white, fontSize: 22, fontFamily: 'Consolas', fontWeight: FontWeight.bold);
+    Widget button(String t, VoidCallback f) => GestureDetector(
+          onTap: f,
+          child: Container(
+            color: const Color(0xFF1E2C8A),
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+            child: Text(t, style: const TextStyle(color: Color(0xFFFFEB3B), fontSize: 20, fontFamily: 'Consolas')),
+          ),
+        );
+    return Align(
+      alignment: const Alignment(0, 0.82),
+      child: Container(
+        color: const Color(0xEE0A0A3A),
+        padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 14),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text('Update available: Archive TV $version', textAlign: TextAlign.center, style: style),
+            const SizedBox(height: 8),
+            if (status != null)
+              Text(status!, textAlign: TextAlign.center, style: const TextStyle(color: Color(0xFF9EC8FF), fontSize: 20, fontFamily: 'Consolas'))
+            else
+              Row(mainAxisSize: MainAxisSize.min, children: [
+                button(canInstall ? 'OK: Update' : 'OK: Open page', onUpdate),
+                const SizedBox(width: 16),
+                button('Back: Ignore', onIgnore),
+              ]),
+          ],
+        ),
+      ),
+    );
+  }
 }
 
 /// "Next: ..." countdown shown when an On Demand title ends and the series has another episode.

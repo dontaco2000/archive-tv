@@ -1,6 +1,12 @@
 package com.archivetv.archive_tv_player
 
 import android.app.UiModeManager
+import android.content.Intent
+import android.net.Uri
+import android.os.Process
+import android.provider.Settings
+import androidx.core.content.FileProvider
+import java.io.File
 import android.content.pm.PackageManager
 import android.content.res.Configuration
 import android.view.WindowManager
@@ -26,6 +32,22 @@ class MainActivity : FlutterActivity() {
                 }
                 "keepScreenOn" -> {
                     window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+                    result.success(null)
+                }
+                // In-app update (update/updater.dart): which APK this process is, and the system installer hand-off.
+                "is64" -> result.success(Process.is64Bit())
+                "canInstall" -> result.success(packageManager.canRequestPackageInstalls())
+                "installSettings" -> {
+                    startActivity(Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:$packageName")))
+                    result.success(null)
+                }
+                "installApk" -> {
+                    val uri = FileProvider.getUriForFile(this, "$packageName.updates", File(call.arguments as String))
+                    startActivity(
+                        Intent(Intent.ACTION_VIEW)
+                            .setDataAndType(uri, "application/vnd.android.package-archive")
+                            .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK)
+                    )
                     result.success(null)
                 }
                 else -> result.notImplemented()

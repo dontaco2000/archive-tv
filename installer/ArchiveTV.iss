@@ -2,7 +2,7 @@
 ; ISCC ArchiveTV.iss [/DReleaseDir=...] [/DCrtDir=...]
 
 #define AppName "Archive TV"
-#define AppVersion "0.9.40"
+#define AppVersion "0.9.41"
 #define AppExe "archive_tv_player.exe"
 #ifndef ReleaseDir
   #define ReleaseDir "C:\src\at_rel\player\build\windows\x64\runner\Release"
@@ -50,10 +50,17 @@ Name: "{userdesktop}\{#AppName}"; Filename: "{app}\{#AppExe}"; IconFilename: "{a
 
 [Run]
 Filename: "{app}\{#AppExe}"; Description: "{cm:LaunchProgram,{#AppName}}"; Flags: nowait postinstall skipifsilent
+; In-app update (/RELAUNCH=1 on the silent command line): start the new version when done.
+Filename: "{app}\{#AppExe}"; Flags: nowait; Check: RelaunchRequested
 
 ; User data (%APPDATA%\com.example\archive_tv_player) is never touched by the uninstaller.
 
 [Code]
+function RelaunchRequested: Boolean;
+begin
+  Result := ExpandConstant('{param:RELAUNCH|0}') = '1';
+end;
+
 // The weather channel's WeatherStar page needs the WebView2 runtime (built into Windows 11 and
 // most Windows 10). If it is missing, fetch Microsoft's bootstrapper and install it per-user.
 // Any failure is ignored: the app then shows its native weather screens.

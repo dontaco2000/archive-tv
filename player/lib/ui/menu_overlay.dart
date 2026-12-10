@@ -14,7 +14,7 @@ const _panel = Color(0xE6101A5C); // same dark translucent blue as the guide
 const _yellow = Color(0xFFFFEB3B);
 const _cellBg = Color(0xFF1E2C8A);
 
-enum _Item { back, onDemand, favorite, favoritesOnly, volume, mute, leveling, captions, captionSize, picture, decoding, startFullscreen, cornerBug, block, wrongChannel, sleep, refresh, weatherMode, weatherLocation, openRemote, phoneRemote, remoteLan, remoteInfo, parental, lastError, deadLinks, openLog, openSettings, credits, about, close }
+enum _Item { back, onDemand, favorite, favoritesOnly, volume, mute, leveling, captions, captionSize, picture, decoding, startFullscreen, cornerBug, block, wrongChannel, sleep, refresh, weatherMode, weatherLocation, openRemote, phoneRemote, remoteLan, remoteInfo, parental, lastError, deadLinks, update, updateCheck, openLog, openSettings, credits, about, close }
 
 /// Top-level categories, in menu order, and the items each one opens.
 enum _Cat {
@@ -22,7 +22,7 @@ enum _Cat {
   pictureSound('Picture & Sound', [_Item.volume, _Item.mute, _Item.leveling, _Item.picture, _Item.decoding, _Item.captions, _Item.captionSize, _Item.startFullscreen, _Item.cornerBug]),
   weather('Weather', [_Item.weatherMode, _Item.weatherLocation]),
   remote('Remote', [_Item.openRemote, _Item.phoneRemote, _Item.remoteLan, _Item.remoteInfo]),
-  tools('Sleep & Tools', [_Item.sleep, _Item.wrongChannel, _Item.block, _Item.lastError, _Item.deadLinks, _Item.openLog, _Item.openSettings]),
+  tools('Sleep & Tools', [_Item.sleep, _Item.wrongChannel, _Item.block, _Item.lastError, _Item.deadLinks, _Item.update, _Item.updateCheck, _Item.openLog, _Item.openSettings]),
   about('About & Credits', [_Item.about, _Item.credits]);
 
   final String title;
@@ -98,8 +98,14 @@ class MenuOverlay extends StatefulWidget {
   /// Files the link checker found gone from Archive (null hides the row).
   final int? deadLinks;
 
+  /// In-app update row text and action (null onUpdate hides the row).
+  final String updateText;
+  final VoidCallback? onUpdate;
+
   const MenuOverlay({
     this.deadLinks,
+    this.updateText = 'Check for updates',
+    this.onUpdate,
     this.onParental,
     this.onOpenSettingsFile,
     super.key,
@@ -264,6 +270,10 @@ class MenuOverlayState extends State<MenuOverlay> {
         _change(() => s.remoteLan = !s.remoteLan);
       case _Item.remoteInfo || _Item.deadLinks:
         break;
+      case _Item.update:
+        if (dir == 0) widget.onUpdate?.call();
+      case _Item.updateCheck:
+        _change(() => s.updateCheck = !s.updateCheck);
       case _Item.leveling:
         _change(() => s.volumeLeveling = cycleLeveling(s.volumeLeveling, dir == 0 ? 1 : dir));
       case _Item.about:
@@ -331,6 +341,8 @@ class MenuOverlayState extends State<MenuOverlay> {
       _Item.openSettings => 'Open settings file',
       _Item.lastError => lastErrorLabel(widget.lastError),
       _Item.deadLinks => 'Dead links found: ${widget.deadLinks}',
+      _Item.update => widget.updateText,
+      _Item.updateCheck => 'Check for updates at start: ${_onOff(s.updateCheck)}',
       _Item.captions => 'Captions: ${_onOff(s.captionsOn)}',
       _Item.captionSize => 'Caption size ${'#' * s.captionSize}${'.' * (7 - s.captionSize)} ${s.captionSize}',
       _Item.picture => 'Picture: ${s.picture.toUpperCase()}',
